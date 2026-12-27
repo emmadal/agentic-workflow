@@ -116,7 +116,8 @@
   "positive": [
    "Design the REST endpoints and error model for the orders service",
    "How should I version this API and handle pagination and idempotency",
-   "Review this OpenAPI contract for backward compatibility"
+   "Review this OpenAPI contract for backward compatibility",
+   "Add pagination to the list endpoint"
   ],
   "negative": [
    {
@@ -392,7 +393,8 @@
   "positive": [
    "The tests are failing with this stack trace, find the root cause",
    "The app crashes on launch and I don't know why",
-   "This behavior regressed and sometimes fails, reproduce and isolate it"
+   "This behavior regressed and sometimes fails, reproduce and isolate it",
+   "We have a production incident"
   ],
   "negative": [
    {
@@ -618,7 +620,8 @@
    "Turn these meeting notes into minutes with action items and owners",
    "Draft a polite reply to this email asking for a deadline extension",
    "Plan my week with time blocks around these meetings and tasks",
-   "Help me with administrative tasks this week"
+   "Help me with administrative tasks this week",
+   "Summarize this meeting"
   ],
   "negative": [
    {
@@ -802,6 +805,10 @@
    {
     "prompt": "Draft a message to my team lead about missing the deadline",
     "owner": "secretary"
+   },
+   {
+    "prompt": "Write a Slack message to my team lead",
+    "owner": "secretary"
    }
   ]
  },
@@ -817,7 +824,8 @@
    "Write a runbook for the payments service",
    "Write release notes for version 3.1",
    "Write a tutorial for new users",
-   "Write an incident runbook for the database failover"
+   "Write an incident runbook for the database failover",
+   "Create a README"
   ],
   "negative": [
    {
@@ -843,6 +851,10 @@
    {
     "prompt": "Write a release checklist for the production launch",
     "owner": "release"
+   },
+   {
+    "prompt": "Write a function that parses ISO dates, failing unit test first",
+    "owner": "test-driven-development"
    }
   ]
  }

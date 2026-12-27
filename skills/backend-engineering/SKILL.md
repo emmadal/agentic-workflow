@@ -1,6 +1,6 @@
 ---
 name: backend-engineering
-description: "Use when implementing server-side code: services, database schemas and migrations, authentication, authorization, background jobs, caching, resilience."
+description: "Use when implementing server-side code: services, handlers, database schemas and migrations, authentication, authorization, background jobs, caching, resilience."
 ---
 # Backend engineering
 

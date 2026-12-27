@@ -9,8 +9,8 @@ Compared against [`addyosmani/agent-skills`](https://github.com/addyosmani/agent
 | Always-loaded tokens per skill | 59 | 152 |
 | Tokens to load one average skill | 449 | 3314 |
 | Tokens to load the largest skill | 744 (android-compose) | 5307 (constraint-driven-development) |
-| All skill bodies | 24286 | 82873 |
-| On-demand references (not loaded by default) | 49506 | 16222 |
+| All skill bodies | 24290 | 82873 |
+| On-demand references (not loaded by default) | 49497 | 16222 |
 
 Reproduce:
 
@@ -19,7 +19,7 @@ python -m scripts.token_report --compare <path to agent-skills checkout or plugi
 python -m scripts.route_eval --min-rank1 95
 ```
 
-Routing eval on this repo: 185 prompts across 54 skills, rank-1 100%, top-3 100%, 71/71 negative prompts routed away. Regenerated on 2026-12-27 after adding `project-management`, `tech-lead` and `technical-writer` and tightening 30 existing descriptions to stay under the 9,000-character catalog budget (8,997 used); the agent-skills column is unchanged from 2026-11-09. The behavioral results below predate `flutter`, `qa`, `ios-qa`, `android-qa`, `make-pdf`, `make-docx`, `figma-to-expo`, the five web framework skills and the three leadership and documentation skills; they were not re-run.
+Routing eval on this repo: 189 prompts across 54 skills, rank-1 100%, top-3 100%, 73/73 negative prompts routed away. Regenerated on 2026-12-27 after adding `project-management`, `tech-lead` and `technical-writer` and changing 33 existing descriptions to stay under the 9,000-character catalog budget (8,999 used); the agent-skills column is unchanged from 2026-11-09. The behavioral results below predate `flutter`, `qa`, `ios-qa`, `android-qa`, `make-pdf`, `make-docx`, `figma-to-expo`, the five web framework skills and the three leadership and documentation skills; they were not re-run.
 
 ## Behavioral eval (does the skill change the agent's output?)
 

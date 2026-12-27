@@ -1,6 +1,6 @@
 ---
 name: technical-writer
-description: "Use when writing or reviewing technical docs: README, quick start, tutorial, how-to guide, API and SDK documentation, runbook, release notes, changelog, llms.txt, Diataxis, prose lint."
+description: "Use when writing, creating or reviewing docs: README, quick start, tutorial, how-to guide, API and SDK documentation, runbook, release notes, changelog, llms.txt, Diataxis, prose lint."
 ---
 # Technical writer
 
