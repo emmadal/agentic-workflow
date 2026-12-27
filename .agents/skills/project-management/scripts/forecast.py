@@ -61,25 +61,34 @@ def check_samples(samples: list[int]) -> list[str]:
     return warnings
 
 
+def nearest_rank(pct: float, n: int) -> int:
+    return max(1, math.ceil(pct / 100 * n))
+
+
 def percentile(sorted_values: list[int], pct: float) -> int:
     """Nearest-rank percentile on an ascending list."""
-    rank = max(1, math.ceil(pct / 100 * len(sorted_values)))
-    return sorted_values[rank - 1]
+    return sorted_values[nearest_rank(pct, len(sorted_values)) - 1]
 
 
 def periods_to_finish(
     samples: list[int], remaining: int, trials: int, rng: random.Random
 ) -> list[int]:
-    if math.ceil(remaining / max(samples)) > MAX_PERIODS:
+    if -(-remaining // max(samples)) > MAX_PERIODS:  # integer ceil: no float overflow
         raise ValueError(f"cannot finish {remaining} items within {MAX_PERIODS} periods")
-    results = []
+    # Slow trials are recorded as MAX_PERIODS + 1. Refuse as soon as there are enough of
+    # them to push the highest reported percentile past the cap.
+    allowed = trials - nearest_rank(max(LEVELS), trials)
+    results, capped = [], 0
     for _ in range(trials):
         done = periods = 0
         while done < remaining:
             done += rng.choice(samples)
             periods += 1
             if periods > MAX_PERIODS:
-                break  # recorded as MAX_PERIODS + 1; when() refuses if the 95% line gets here
+                capped += 1
+                if capped > allowed:
+                    raise ValueError(f"the {max(LEVELS)}% line is past {MAX_PERIODS} periods")
+                break
         results.append(periods)
     return sorted(results)
 
@@ -100,8 +109,6 @@ def end_of_period(start: date, n: int, period_days: int) -> str:
 
 def when(samples, remaining, trials, rng, start, period_days):
     runs = periods_to_finish(samples, remaining, trials, rng)
-    if percentile(runs, max(LEVELS)) > MAX_PERIODS:
-        raise ValueError(f"the {max(LEVELS)}% line is past {MAX_PERIODS} periods")
     rows = []
     for level in LEVELS:
         n = percentile(runs, level)

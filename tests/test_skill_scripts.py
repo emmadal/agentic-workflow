@@ -497,6 +497,7 @@ def test_forecast_refuses_impossible_or_bad_input(tmp_path, capsys):
         ["--throughput", "1,2,3,4,5", "--remaining", "3", "--trials", "5"],
         ["--throughput", "1,2,3,4,5", "--remaining", "3", "--trials", "100001"],
         ["--throughput", "1,2,3,4,5", "--periods", "10001"],
+        ["--throughput", "1,2,3,4,5", "--remaining", "9" * 401],
         ["--throughput", "1,2,3,4,5", "--periods", "2", "--period-days", "0"],
         ["--throughput-file", str(tmp_path / "missing.txt"), "--remaining", "3"],
         # Even the best week every time cannot finish within the period cap.
@@ -531,3 +532,5 @@ def test_forecast_tolerates_slow_trials_below_the_95_line(monkeypatch, capsys):
     assert periods == sorted(periods) and periods[-1] <= 60
     assert forecast.main(args + ["--remaining", "14"]) == 2
     assert "95% line is past 60 periods" in capsys.readouterr().err
+    # Exactly at the edge: 50 of 1000 trials may pass the cap, the 51st refuses.
+    assert forecast.nearest_rank(95, 1000) == 950 and forecast.nearest_rank(95, 100) == 95
