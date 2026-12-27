@@ -20,6 +20,7 @@ import argparse
 import json
 import math
 import random
+import re
 import sys
 from datetime import date, timedelta
 from pathlib import Path
@@ -31,7 +32,8 @@ MAX_PERIODS = 10_000
 
 
 def parse_samples(text: str) -> list[int]:
-    parts = [p for p in text.replace("\n", ",").replace(" ", ",").split(",") if p.strip()]
+    """Numbers separated by commas, semicolons, spaces, tabs or newlines (spreadsheet exports)."""
+    parts = [p for p in re.split(r"[\s,;]+", text.lstrip("\ufeff")) if p]
     samples = []
     for part in parts:
         try:
@@ -66,6 +68,8 @@ def percentile(sorted_values: list[int], pct: float) -> int:
 def periods_to_finish(
     samples: list[int], remaining: int, trials: int, rng: random.Random
 ) -> list[int]:
+    if math.ceil(remaining / max(samples)) > MAX_PERIODS:
+        raise ValueError(f"cannot finish {remaining} items within {MAX_PERIODS} periods")
     results = []
     for _ in range(trials):
         done = periods = 0
@@ -73,7 +77,7 @@ def periods_to_finish(
             done += rng.choice(samples)
             periods += 1
             if periods > MAX_PERIODS:
-                break
+                raise ValueError(f"a trial did not finish within {MAX_PERIODS} periods")
         results.append(periods)
     return sorted(results)
 
@@ -84,6 +88,14 @@ def items_in_periods(
     return sorted(sum(rng.choice(samples) for _ in range(periods)) for _ in range(trials))
 
 
+def end_of_period(start: date, n: int, period_days: int) -> str:
+    """Last day of the n-th period; the start date is day 1 of period 1."""
+    try:
+        return (start + timedelta(days=n * period_days - 1)).isoformat()
+    except OverflowError:
+        raise ValueError("forecast date is past the year 9999; check --period-days") from None
+
+
 def when(samples, remaining, trials, rng, start, period_days):
     runs = periods_to_finish(samples, remaining, trials, rng)
     rows = []
@@ -91,17 +103,19 @@ def when(samples, remaining, trials, rng, start, period_days):
         n = percentile(runs, level)
         row = {"confidence": level, "periods": n}
         if start:
-            # Last day of the n-th period: start counts as day 1 of period 1.
-            row["date"] = (start + timedelta(days=n * period_days - 1)).isoformat()
+            row["date"] = end_of_period(start, n, period_days)
         rows.append(row)
     return {"question": "when", "remaining": remaining, "forecast": rows}
 
 
-def how_many(samples, periods, trials, rng):
+def how_many(samples, periods, trials, rng, start, period_days):
     runs = items_in_periods(samples, periods, trials, rng)
     # "85% confident we finish at least N" is the 15th percentile of the outcomes.
     rows = [{"confidence": level, "items": percentile(runs, 100 - level)} for level in LEVELS]
-    return {"question": "how_many", "periods": periods, "forecast": rows}
+    result = {"question": "how_many", "periods": periods, "forecast": rows}
+    if start:
+        result["end_date"] = end_of_period(start, periods, period_days)
+    return result
 
 
 def render(result: dict, period_days: int) -> str:
@@ -115,7 +129,8 @@ def render(result: dict, period_days: int) -> str:
                 f"  {row['confidence']}% confident: {row['periods']} {unit}s or fewer{when_text}"
             )
     else:
-        lines.append(f"Forecast for the next {result['periods']} {unit}s:")
+        by = f" (until {result['end_date']})" if "end_date" in result else ""
+        lines.append(f"Forecast for the next {result['periods']} {unit}s{by}:")
         for row in result["forecast"]:
             lines.append(f"  {row['confidence']}% confident: at least {row['items']} items")
     lines.append("Commit to the 85% line; re-run every period with fresh data.")
@@ -148,7 +163,7 @@ def main(argv: list[str] | None = None) -> int:
         elif str(args.throughput_file) == "-":
             text = sys.stdin.read()
         else:
-            text = args.throughput_file.read_text()
+            text = args.throughput_file.read_text(encoding="utf-8-sig")
         samples = parse_samples(text)
         warnings = check_samples(samples)
         if args.remaining is not None and args.remaining <= 0:
@@ -157,17 +172,18 @@ def main(argv: list[str] | None = None) -> int:
             raise ValueError("--periods must be greater than zero")
         if args.period_days <= 0 or args.trials < 100:
             raise ValueError("--period-days must be positive and --trials at least 100")
+        rng = random.Random(args.seed)  # nosec B311
+        if args.remaining is not None:
+            result = when(samples, args.remaining, args.trials, rng, args.start, args.period_days)
+        else:
+            result = how_many(samples, args.periods, args.trials, rng, args.start, args.period_days)
     except (OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     for warning in warnings:
         print(f"warning: {warning}", file=sys.stderr)
-    rng = random.Random(args.seed)  # nosec B311 - forecasting, not security
-    if args.remaining is not None:
-        result = when(samples, args.remaining, args.trials, rng, args.start, args.period_days)
-    else:
-        result = how_many(samples, args.periods, args.trials, rng)
     result["samples"] = len(samples)
+    result["warnings"] = warnings
     print(json.dumps(result, indent=2) if args.json else render(result, args.period_days))
     return 0
 

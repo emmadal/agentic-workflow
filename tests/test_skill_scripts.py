@@ -427,26 +427,37 @@ def test_android_qa_help_needs_no_device(tmp_path):
     assert result.returncode == 0 and "tap-text" in result.stdout
 
 
-def test_forecast_when_is_reproducible_and_ordered(capsys):
-    args = ["--throughput", "3,5,2,4,6,3,4,5,2,6", "--remaining", "40", "--seed", "7", "--json"]
-    assert forecast.main(args + ["--start", "2027-01-04"]) == 0
+def test_forecast_constant_throughput_gives_exact_answers(capsys):
+    base = ["--throughput", "5,5,5,5,5,5,5,5,5,5", "--start", "2027-01-04", "--json"]
+    assert forecast.main(base + ["--remaining", "10"]) == 0
+    result = json.loads(capsys.readouterr().out)
+    # Two weeks of 5 items: period 1 is 4-10 Jan, period 2 ends Sunday 17 Jan.
+    assert [(r["periods"], r["date"]) for r in result["forecast"]] == [(2, "2027-01-17")] * 4
+    assert result["warnings"] == [] and result["samples"] == 10
+    assert forecast.main(base + ["--periods", "3"]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert [r["items"] for r in result["forecast"]] == [15] * 4
+    assert result["end_date"] == "2027-01-24"
+
+
+def test_forecast_percentiles_pick_the_right_rank():
+    runs = list(range(1, 101))
+    assert [forecast.percentile(runs, p) for p in (50, 70, 85, 95)] == [50, 70, 85, 95]
+    assert forecast.percentile([7], 85) == 7
+
+
+def test_forecast_two_values_bracket_the_answer(capsys):
+    # 2 or 8 items per week, 16 remaining: 2 weeks only if both draws are 8 (25%), else 3-8.
+    args = ["--throughput", "2,8,2,8,2,8,2,8,2,8", "--remaining", "16", "--seed", "7", "--json"]
+    assert forecast.main(args) == 0
     result = json.loads(capsys.readouterr().out)
     periods = [row["periods"] for row in result["forecast"]]
-    assert periods == sorted(periods) and 7 <= periods[0] <= periods[-1] <= 20
-    assert result["samples"] == 10
-    # Period 1 starts on the start date, so one period ends 6 days later.
-    first = result["forecast"][0]
-    assert (
-        first["date"]
-        == (
-            forecast.date(2027, 1, 4) + forecast.timedelta(days=7 * first["periods"] - 1)
-        ).isoformat()
-    )
-    assert forecast.main(args + ["--start", "2027-01-04"]) == 0
-    assert json.loads(capsys.readouterr().out) == result
+    assert periods == sorted(periods) and periods[0] >= 3 and periods[-1] <= 8
+    assert forecast.main(args) == 0
+    assert json.loads(capsys.readouterr().out) == result  # same seed, same answer
 
 
-def test_forecast_how_many_is_conservative_at_high_confidence(capsys):
+def test_forecast_how_many_reports_low_sample_warning(capsys):
     assert forecast.main(["--throughput", "3 5 2 4 6", "--periods", "6", "--seed", "1"]) == 0
     out, err = capsys.readouterr()
     assert "only 5 samples" in err
@@ -456,28 +467,50 @@ def test_forecast_how_many_is_conservative_at_high_confidence(capsys):
         if "at least" in line
     ]
     assert items == sorted(items, reverse=True) and 12 <= items[-1] <= items[0] <= 36
+    assert forecast.main(["--throughput", "3,5,2,4,6", "--periods", "2", "--json"]) == 0
+    assert "only 5 samples" in json.loads(capsys.readouterr().out)["warnings"][0]
 
 
-def test_forecast_reads_stdin(monkeypatch, capsys):
+def test_forecast_reads_stdin_tabs_and_bom(monkeypatch, tmp_path, capsys):
     import io
 
     monkeypatch.setattr(sys, "stdin", io.StringIO("2\n3\n4\n5\n6\n"))
     assert forecast.main(["--throughput-file", "-", "--periods", "2", "--seed", "3"]) == 0
     assert "at least" in capsys.readouterr().out
-
-
-def test_forecast_reads_file_and_rejects_bad_data(tmp_path, capsys):
-    data = tmp_path / "weeks.txt"
-    data.write_text("4\n6\n3\n5\n7\n")
-    assert forecast.main(["--throughput-file", str(data), "--remaining", "10", "--seed", "2"]) == 0
+    sheet = tmp_path / "export.tsv"
+    sheet.write_bytes("\ufeff4\t6\t3;5\r\n7\n".encode("utf-8"))
+    assert forecast.parse_samples(sheet.read_text(encoding="utf-8-sig")) == [4, 6, 3, 5, 7]
+    assert forecast.main(["--throughput-file", str(sheet), "--remaining", "10", "--seed", "2"]) == 0
     assert "85% confident" in capsys.readouterr().out
-    assert forecast.main(["--throughput", "0,0,0,0,0", "--remaining", "4"]) == 2
-    assert forecast.main(["--throughput", "1,2,3", "--remaining", "4"]) == 2
-    assert forecast.main(["--throughput", "1,2,x,4,5", "--remaining", "4"]) == 2
-    assert forecast.main(["--throughput", "1,2,-3,4,5", "--remaining", "4"]) == 2
-    assert forecast.main(["--throughput", "1,2,3,4,5", "--remaining", "0"]) == 2
-    assert forecast.main(["--throughput", "1,2,3,4,5", "--periods", "0"]) == 2
-    assert forecast.main(["--throughput", "1,2,3,4,5", "--remaining", "3", "--trials", "5"]) == 2
-    assert (
-        forecast.main(["--throughput-file", str(tmp_path / "missing.txt"), "--remaining", "3"]) == 2
-    )
+
+
+def test_forecast_refuses_impossible_or_bad_input(tmp_path, capsys):
+    bad = [
+        ["--throughput", "0,0,0,0,0", "--remaining", "4"],
+        ["--throughput", "1,2,3", "--remaining", "4"],
+        ["--throughput", "1,2,x,4,5", "--remaining", "4"],
+        ["--throughput", "1,2,-3,4,5", "--remaining", "4"],
+        ["--throughput", "1,2,3,4,5", "--remaining", "0"],
+        ["--throughput", "1,2,3,4,5", "--periods", "0"],
+        ["--throughput", "1,2,3,4,5", "--remaining", "3", "--trials", "5"],
+        ["--throughput-file", str(tmp_path / "missing.txt"), "--remaining", "3"],
+        # Even the best week every time cannot finish within the period cap.
+        ["--throughput", "1,1,1,1,1", "--remaining", "20000"],
+        # Possible in theory, but a trial runs past the cap.
+        ["--throughput", "0,0,0,0,1", "--remaining", "9000", "--trials", "100", "--seed", "1"],
+        # The end date would pass the year 9999.
+        [
+            "--throughput",
+            "5,5,5,5,5",
+            "--remaining",
+            "10",
+            "--period-days",
+            "3000000",
+            "--start",
+            "2027-01-01",
+        ],
+    ]
+    for args in bad:
+        assert forecast.main(args) == 2, args
+    err = capsys.readouterr().err
+    assert "cannot finish 20000 items" in err and "did not finish" in err and "9999" in err
