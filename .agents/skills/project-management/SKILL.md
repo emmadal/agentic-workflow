@@ -1,6 +1,6 @@
 ---
 name: project-management
-description: "Use when managing delivery of a program or initiative: charter, roadmap, milestones, RAID log, status report, sponsor and stakeholder updates, slipping schedule, forecast, scope change, launch go/no-go."
+description: "Use when managing delivery of a program or initiative: kickoff, charter, roadmap, milestones, RAID log, status report, sponsor and stakeholder updates, slipping schedule, forecast, scope change, launch go/no-go."
 ---
 # Project management
 

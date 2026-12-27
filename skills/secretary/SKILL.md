@@ -1,6 +1,6 @@
 ---
 name: secretary
-description: "Use when the user needs administrative help: meeting minutes, action items, write email or message drafts and replies, plan my day or week with time blocks, agendas, daily briefs, follow-ups, summary of messy text."
+description: "Use when someone needs administrative help: meeting minutes, action items, draft an email or message to a client, manager or team lead, replies, plan my day or week with time blocks, agendas, daily briefs, follow-ups, summaries."
 ---
 # Secretary
 

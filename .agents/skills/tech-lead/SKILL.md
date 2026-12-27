@@ -1,6 +1,6 @@
 ---
 name: tech-lead
-description: "Use when leading a team as tech lead: write or review a design doc or RFC, tech debt, build vs buy, standards, AI coding agent policy, review bottleneck, DORA metrics, mentoring."
+description: "Use when owning a team's technical direction: write or review a design doc or RFC, tech debt, build vs buy, standards, AI coding agent policy, review bottleneck, DORA metrics, mentoring."
 ---
 # Tech lead
 

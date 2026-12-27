@@ -30,7 +30,7 @@ Open-source dependency checks: maintained (recent releases, more than one mainta
 
 ```markdown
 - Definition of done: criteria met, tests, docs, observability, flag or backward compatible, reviewed, deployed to staging.
-- PRs: about 300 changed lines max (review quality drops past that); one logical change; draft until CI is green.
+- PRs: about 400 changed lines max, the repo-wide limit in `git-workflow` (review quality drops past that); one logical change; draft until CI is green.
 - Review: first response within 1 business day; author resolves or explains every comment; two reviewers for high-risk tiers.
 - Branching: trunk-based, short-lived branches, no direct pushes to main, no force-push on shared branches.
 - On-call: rotation of at least 5 people, handoff notes, paid or time-off compensation, actionable alerts only.
@@ -59,7 +59,7 @@ Agents run with least privilege: no production credentials, no direct pushes to 
 ## Context files
 AGENTS.md and similar: short, written by humans, reviewed like CI config. Remove instructions that no longer earn their tokens.
 ## Security references
-OWASP Top 10 for LLM Applications and OWASP Top 10 for Agentic Applications (2026): goal hijack through injected content, tool misuse, identity and privilege abuse, agentic supply chain, unexpected code execution, memory and context poisoning, insecure inter-agent communication, cascading failures, human-agent trust exploitation, rogue agents.
+OWASP Top 10 for LLM Applications (2025) and OWASP Top 10 for Agentic Applications (2026); the agentic list covers goal hijack through injected content, tool misuse, identity and privilege abuse, agentic supply chain, unexpected code execution, memory and context poisoning, insecure inter-agent communication, cascading failures, human-agent trust exploitation, rogue agents.
 ```
 
 Signals the policy works: review wait time flat or falling, change fail rate and rework rate flat or falling while throughput rises, no secret or production incident from an agent.

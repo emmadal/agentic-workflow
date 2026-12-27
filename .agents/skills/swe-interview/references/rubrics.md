@@ -1,5 +1,16 @@
 # Interview rubrics
 
+## Feedback template
+
+```markdown
+**Verdict:** hire / lean hire / lean no / no hire (and level fit)
+**Scores:** <dimension: 1 to 4, one line of evidence each>
+**Strong:** 2 specifics
+**Fix first:** the 1 to 3 gaps that cost most, each with an example from this session
+**Better answer:** concise model solution or rewrite
+**Drill:** 3 targeted exercises
+```
+
 ## Score scale
 1 = not shown. 2 = partial, needs strong hints. 3 = solid, minor gaps. 4 = strong, unprompted.
 

@@ -1,6 +1,6 @@
 ---
 name: technical-writer
-description: "Use when creating or reviewing technical docs: README, quick start, tutorial, how-to guide, API and SDK documentation, runbook, release notes, changelog, llms.txt, Diataxis, prose lint."
+description: "Use when writing or reviewing technical docs: README, quick start, tutorial, how-to guide, API and SDK documentation, runbook, release notes, changelog, llms.txt, Diataxis, prose lint."
 ---
 # Technical writer
 
@@ -20,7 +20,7 @@ One page, one type: **tutorial** (learn by doing, one guaranteed path), **how-to
 8. **Docs as code.** CI runs Vale, markdownlint, link check, spelling, sample tests, strict build.
 9. **Maintain.** Owner per section; delete outdated pages; redirect moved URLs.
 
-Hand-offs: decisions `adr`, design docs `tech-lead`, specs `spec`, launch notes `release`, PDF `make-pdf`, Word `make-docx`. Style rules, tooling, review checklist: `references/style-and-review.md`.
+Hand-offs: decisions `adr`, design docs `tech-lead`, specs `spec`, store listing and launch checklist `release`, PDF `make-pdf`, Word `make-docx`. Style rules, tooling, review checklist: `references/style-and-review.md`.
 
 ## Red flags
 Steps never run · wall of text · tutorial with branches · hand-written reference drifting from code · "see above" · screenshots of code.

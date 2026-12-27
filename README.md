@@ -210,7 +210,7 @@ skills/  agents/                                       plugin and extension root
 
 - **Descriptions are triggers.** Each skill has one line that starts with "Use when ...", so the model picks the right skill without reading the others.
 - **Bodies are short.** A `SKILL.md` body is 400 words or less. Depth lives in `references/` and loads only when the task needs it. Helper scripts live in `scripts/`.
-- **Routing is tested.** 178 prompts run on every pull request: 100% pick the right skill first, 100% within the top three, and 68 of 68 negative prompts go elsewhere.
+- **Routing is tested.** 185 prompts run on every pull request: 100% pick the right skill first, 100% within the top three, and 71 of 71 negative prompts go elsewhere.
 - **The cost is measured.** All descriptions plus `AGENTS.md` come to about 3,200 tokens for 54 skills; loading one skill averages about 450 tokens. Method and comparison in [`docs/benchmarks.md`](docs/benchmarks.md).
 - **CI keeps it honest.** Lint, the skill validator, a drift check on every generated file, the routing eval, tests with a coverage floor, `pip-audit` and `bandit`.
 

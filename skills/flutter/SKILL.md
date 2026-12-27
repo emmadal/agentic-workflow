@@ -22,7 +22,7 @@ Follows the Flutter team's app architecture guide and Effective Dart. First read
 - Unit: `test` + `mocktail` fakes. Widget: `testWidgets`, `pumpWidget`, find by key, text or semantics label, `pump` over `pumpAndSettle` for endless animations.
 - Golden: `matchesGoldenFile` with bundled fonts, generated on one OS in CI.
 - Device: `flutter test integration_test -d <device>`. `flutter test --coverage`.
-- Devices and E2E: `mobile-device-testing`.
+- Devices and E2E: `mobile-device-testing`. CI gate: guide.
 
 ## Pitfalls
 `setState` after dispose; `shrinkWrap: true` on long lists; `Opacity` or clips inside animations; judging performance in debug mode.

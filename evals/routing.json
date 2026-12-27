@@ -624,6 +624,10 @@
    {
     "prompt": "Hold me accountable to my goals and check in weekly",
     "owner": "accountability"
+   },
+   {
+    "prompt": "Write the OpenAPI contract for the orders endpoint",
+    "owner": "api-design"
    }
   ]
  },
@@ -747,7 +751,9 @@
    "When will we finish the remaining 40 backlog items? Forecast the delivery date from our weekly throughput",
    "Set up a project charter and a RAID log for the data platform program",
    "A stakeholder wants to add a feature mid-project, prepare a change request showing the scope trade-off",
-   "Our launch is slipping, what should I tell the sponsor?"
+   "Our launch is slipping, what should I tell the sponsor?",
+   "Plan the project kickoff meeting",
+   "Run a kickoff for the data platform program"
   ],
   "negative": [
    {
@@ -788,6 +794,14 @@
    {
     "prompt": "Write an email to the team about the offsite",
     "owner": "secretary"
+   },
+   {
+    "prompt": "Email the team lead about my vacation",
+    "owner": "secretary"
+   },
+   {
+    "prompt": "Draft a message to my team lead about missing the deadline",
+    "owner": "secretary"
    }
   ]
  },
@@ -798,7 +812,12 @@
    "Write a how-to guide and a runbook for rotating the database credentials",
    "Restructure our docs site with Diataxis into tutorials, how-to guides, reference and explanation",
    "Write the release notes and the changelog entry for version 2.0",
-   "Write API documentation for our SDK"
+   "Write API documentation for our SDK",
+   "Write a README for this repo",
+   "Write a runbook for the payments service",
+   "Write release notes for version 3.1",
+   "Write a tutorial for new users",
+   "Write an incident runbook for the database failover"
   ],
   "negative": [
    {
@@ -818,7 +837,7 @@
     "owner": "test-driven-development"
    },
    {
-    "prompt": "Write a function that parses ISO dates",
+    "prompt": "Write the feature in thin slices and commit each one",
     "owner": "incremental-implementation"
    },
    {

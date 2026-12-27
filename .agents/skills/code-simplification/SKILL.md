@@ -1,6 +1,6 @@
 ---
 name: code-simplification
-description: "Use when working code is hard to read and you want to simplify, clean up or refactor it: less nesting, duplication and needless abstraction, same behavior, proven by tests."
+description: "Use when working code is hard to read and you want to simplify, clean up or refactor it: less nesting, duplication and abstraction, same behavior, proven by tests."
 ---
 # Code simplification
 

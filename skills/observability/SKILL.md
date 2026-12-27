@@ -1,6 +1,6 @@
 ---
 name: observability
-description: "Use when adding or reviewing logs, metrics, traces, profiles, SLOs, alerts, dashboards or health checks in any backend, or before launch: OpenTelemetry-first, sampling, semconv."
+description: "Use when adding or reviewing logs, metrics, traces, profiles, SLOs, alerts, dashboards or health checks in any backend, or before launch: OpenTelemetry-first, sampling."
 ---
 # Observability
 

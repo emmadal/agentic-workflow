@@ -1,6 +1,6 @@
 ---
 name: test-driven-development
-description: "Use when implementing logic, fixing a bug or changing behavior: red-green-refactor, failing test first, minimal code to pass, refactor. Bug fixes start with a reproduction test."
+description: "Use when implementing logic, fixing a bug or changing behavior: red-green-refactor, failing unit test first, minimal code to pass, refactor. Bug fixes start with a reproduction test."
 ---
 # Test-driven development
 

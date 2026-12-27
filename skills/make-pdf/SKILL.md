@@ -24,7 +24,7 @@ Front matter, tables, images, page and chapter breaks: `references/guide.md`. Fl
 - Offline by default: remote images become a visible placeholder and the browser runs behind a dead proxy; `--allow-network` fetches them.
 - Images outside the Markdown's folder are refused. Raw HTML is printed as text, `javascript:` links become plain text.
 - `--strict` turns every missing or blocked image into a failure (CI).
-- Never `--allow-network` or `--no-sandbox` for untrusted Markdown.
+- Untrusted Markdown: no `--allow-network`, no root (adds `--no-sandbox`), no `MAKE_PDF_CHROME_FLAGS`.
 
 ## More
 Exit codes, browser lookup, containers, fonts, layout recipes: `references/guide.md`. Word output: `make-docx`.

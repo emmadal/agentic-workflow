@@ -1,6 +1,6 @@
 ---
 name: api-design
-description: "Use when designing or changing an HTTP, gRPC, library or module interface: contracts, error model, versioning, pagination, idempotency, backward compatibility, deprecation."
+description: "Use when designing or changing an HTTP, gRPC, library or module interface: contracts, OpenAPI, error model, versioning, pagination, idempotency, backward compatibility, deprecation."
 ---
 # API and interface design
 

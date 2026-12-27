@@ -1,6 +1,6 @@
 ---
 name: debugging
-description: "Use when something fails, crashes, regresses or misbehaves and you don't know why: failing tests, stack traces, flaky behavior, incidents."
+description: "Use when something fails, crashes, regresses or misbehaves and you don't know why: failing tests, stack traces, flaky behavior, incidents, root cause."
 ---
 # Debugging
 
