@@ -758,5 +758,24 @@
     "owner": "secretary"
    }
   ]
+ },
+ {
+  "skill": "tech-lead",
+  "positive": [
+   "Review this design doc for the new notification service before the team builds it",
+   "We have too much tech debt, help me build a debt register and a paydown plan",
+   "Write a policy for how our team uses AI coding agents and how their pull requests get reviewed",
+   "As tech lead, our DORA lead time keeps growing and code review is the bottleneck, what should I change?"
+  ],
+  "negative": [
+   {
+    "prompt": "Review this pull request diff for bugs before merge",
+    "owner": "code-review"
+   },
+   {
+    "prompt": "Record why we chose Postgres over DynamoDB as an architecture decision",
+    "owner": "adr"
+   }
+  ]
  }
 ]
