@@ -36,6 +36,7 @@ make_pdf = load_module("make-pdf", "make_pdf")
 make_docx = load_module("make-docx", "make_docx")
 ui_tree = load_module("android-qa", "ui_tree")
 ax_tree = load_module("ios-qa", "ax_tree")
+forecast = load_module("project-management", "forecast")
 
 
 def png(width: int, height: int) -> bytes:
@@ -424,3 +425,59 @@ def test_shell_scripts_parse_and_are_executable(script):
 def test_android_qa_help_needs_no_device(tmp_path):
     result = run(SKILLS / "android-qa/scripts/android-qa.sh", "help", cwd=tmp_path)
     assert result.returncode == 0 and "tap-text" in result.stdout
+
+
+def test_forecast_when_is_reproducible_and_ordered(capsys):
+    args = ["--throughput", "3,5,2,4,6,3,4,5,2,6", "--remaining", "40", "--seed", "7", "--json"]
+    assert forecast.main(args + ["--start", "2027-01-04"]) == 0
+    result = json.loads(capsys.readouterr().out)
+    periods = [row["periods"] for row in result["forecast"]]
+    assert periods == sorted(periods) and 7 <= periods[0] <= periods[-1] <= 20
+    assert result["samples"] == 10
+    # Period 1 starts on the start date, so one period ends 6 days later.
+    first = result["forecast"][0]
+    assert (
+        first["date"]
+        == (
+            forecast.date(2027, 1, 4) + forecast.timedelta(days=7 * first["periods"] - 1)
+        ).isoformat()
+    )
+    assert forecast.main(args + ["--start", "2027-01-04"]) == 0
+    assert json.loads(capsys.readouterr().out) == result
+
+
+def test_forecast_how_many_is_conservative_at_high_confidence(capsys):
+    assert forecast.main(["--throughput", "3 5 2 4 6", "--periods", "6", "--seed", "1"]) == 0
+    out, err = capsys.readouterr()
+    assert "only 5 samples" in err
+    items = [
+        int(line.split("at least ")[1].split()[0])
+        for line in out.splitlines()
+        if "at least" in line
+    ]
+    assert items == sorted(items, reverse=True) and 12 <= items[-1] <= items[0] <= 36
+
+
+def test_forecast_reads_stdin(monkeypatch, capsys):
+    import io
+
+    monkeypatch.setattr(sys, "stdin", io.StringIO("2\n3\n4\n5\n6\n"))
+    assert forecast.main(["--throughput-file", "-", "--periods", "2", "--seed", "3"]) == 0
+    assert "at least" in capsys.readouterr().out
+
+
+def test_forecast_reads_file_and_rejects_bad_data(tmp_path, capsys):
+    data = tmp_path / "weeks.txt"
+    data.write_text("4\n6\n3\n5\n7\n")
+    assert forecast.main(["--throughput-file", str(data), "--remaining", "10", "--seed", "2"]) == 0
+    assert "85% confident" in capsys.readouterr().out
+    assert forecast.main(["--throughput", "0,0,0,0,0", "--remaining", "4"]) == 2
+    assert forecast.main(["--throughput", "1,2,3", "--remaining", "4"]) == 2
+    assert forecast.main(["--throughput", "1,2,x,4,5", "--remaining", "4"]) == 2
+    assert forecast.main(["--throughput", "1,2,-3,4,5", "--remaining", "4"]) == 2
+    assert forecast.main(["--throughput", "1,2,3,4,5", "--remaining", "0"]) == 2
+    assert forecast.main(["--throughput", "1,2,3,4,5", "--periods", "0"]) == 2
+    assert forecast.main(["--throughput", "1,2,3,4,5", "--remaining", "3", "--trials", "5"]) == 2
+    assert (
+        forecast.main(["--throughput-file", str(tmp_path / "missing.txt"), "--remaining", "3"]) == 2
+    )

@@ -735,5 +735,28 @@
     "owner": "make-pdf"
    }
   ]
+ },
+ {
+  "skill": "project-management",
+  "positive": [
+   "Write a weekly status report for the payments project with RAG status and top risks",
+   "When will we finish the remaining 40 backlog items? Forecast the delivery date from our weekly throughput",
+   "Set up a project charter and a RAID log for the data platform program",
+   "A stakeholder wants to add a feature mid-project, prepare a change request showing the scope trade-off"
+  ],
+  "negative": [
+   {
+    "prompt": "Break this approved spec into small ordered tasks with verification steps",
+    "owner": "plan"
+   },
+   {
+    "prompt": "Hold me accountable to my goal of running three times a week",
+    "owner": "accountability"
+   },
+   {
+    "prompt": "Take minutes and action items from this meeting transcript",
+    "owner": "secretary"
+   }
+  ]
  }
 ]
