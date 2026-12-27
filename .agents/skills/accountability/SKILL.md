@@ -1,6 +1,6 @@
 ---
 name: accountability
-description: "Use when the user sets a goal, commitment, habit or deadline, asks for a check-in, weekly review or to be held accountable, or has slipped on a plan: turns it into measurable commitments in a ledger."
+description: "Use when the user sets a goal, commitment, habit or deadline, asks you to hold them accountable, for a check-in or weekly review, or slipped on a plan: measurable commitments in a ledger."
 ---
 # Accountability
 

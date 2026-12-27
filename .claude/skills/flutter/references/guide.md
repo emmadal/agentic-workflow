@@ -104,6 +104,7 @@ The screen listens with `ListenableBuilder(listenable: viewModel.load, builder: 
 - App size: `flutter build apk --analyze-size`, deferred components on Android.
 
 ## Testing details
+- CI gate: `flutter analyze && dart format --set-exit-if-changed . && flutter test`.
 - Widget test pumps the screen with fake repositories: `pumpWidget(MultiProvider(providers: [...fakes], child: MaterialApp(home: Screen(viewModel: vm))))`.
 - Find by `find.byKey(const ValueKey('save'))`, `find.bySemanticsLabel('Save')`, `find.text`. Prefer semantics so tests also cover accessibility.
 - Accessibility guidelines in widget tests: `await expectLater(tester, meetsGuideline(androidTapTargetGuideline));` plus `textContrastGuideline` and `labeledTapTargetGuideline`.

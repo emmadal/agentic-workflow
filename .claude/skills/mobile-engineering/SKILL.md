@@ -1,6 +1,6 @@
 ---
 name: mobile-engineering
-description: "Use when starting any mobile app task (iOS, Android, KMP, Flutter, React Native, Expo) or planning app architecture, offline support, old app versions: sets cross-platform rules and routes to the platform skill."
+description: "Use when starting any mobile task (iOS, Android, KMP, Flutter, React Native, Expo) or planning app architecture, offline support, old app versions: cross-platform rules, routes to the platform skill."
 ---
 # Mobile engineering
 

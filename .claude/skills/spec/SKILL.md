@@ -1,6 +1,6 @@
 ---
 name: spec
-description: "Use when starting a feature, fix or change with no written acceptance criteria. Produces goals, non-goals, testable criteria, edge cases, rollout and open questions. Skip for trivial edits."
+description: "Use when starting a feature, fix or change with no written acceptance criteria: goals, non-goals, testable criteria, edge cases, rollout, open questions. Skip for trivial edits."
 ---
 # Spec
 
@@ -8,7 +8,7 @@ Write `docs/specs/<slug>.md`. Keep it to one page.
 
 1. **Problem**: who is hurt, why now.
 2. **Goals / non-goals**.
-3. **Acceptance criteria**: each is a statement a test can pass or fail. Include a number or observable behavior; never "fast" or "works well".
+3. **Acceptance criteria**: each is a statement a test can pass or fail, with a number or observable behavior, never "fast". Given/When/Then or EARS (`When <trigger>, the system shall <response>`), so people and agents verify the same thing.
 4. **Edge cases**: failure modes, permissions, scale, concurrency, old clients, data migration, accessibility, offline.
 5. **Rollout**: flag, staged release, rollback.
 6. **Open questions**: each with an owner.

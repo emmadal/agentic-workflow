@@ -8,6 +8,9 @@ Loaded on demand from SKILL.md.
 3. Headless Chrome, Chromium, Edge or Brave prints it with `--print-to-pdf`, a throwaway profile, `--no-pdf-header-footer` and `--generate-pdf-document-outline` (PDF bookmarks). Page numbers and the running header come from CSS `@page` margin boxes (Chrome 131+).
 4. When `pdftotext` (poppler) exists, the script counts extractable words as a copy-paste check.
 
+## Markdown features
+Front matter `title`, `subtitle`, `author`, `date`. Tables, task lists, code blocks, quotes, footnote-free links, `<!-- pagebreak -->`. Images: `![Chart](chart.png){width=60%}` or `{width=full}`; local files inline. Each H1 starts a new page (`--no-chapter-breaks` to stop). All flags: `python3 scripts/make_pdf.py -h`.
+
 ## Layout recipes
 | Want | Flags or Markdown |
 |---|---|
@@ -37,6 +40,10 @@ pdftotext -layout out.pdf - | head -60                # text order and copy-past
 pdftoppm -r 50 -png out.pdf page                       # look at page-1.png, a table page, last page
 ```
 Look for: cover alone on page 1, no orphaned headings at page bottoms, tables not cut mid-row, images inside margins, page numbers on body pages.
+
+## Exit codes
+
+0 done · 2 bad arguments or missing input · 3 render or asset error · 4 no browser found: install Chrome or Chromium, set `CHROME_PATH`, or use `--to html` for one self-contained HTML file.
 
 ## Environment notes
 - Browser lookup order: `--chrome`, `CHROME_PATH`, standard macOS and Windows install paths, then `google-chrome`, `chromium`, `chromium-browser`, `microsoft-edge`, `msedge`, `brave-browser` on `PATH`.

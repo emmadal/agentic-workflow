@@ -1,6 +1,6 @@
 ---
 name: react-native
-description: "Use when building, reviewing or testing React Native apps: navigation, FlatList/list performance, Reanimated, native modules, New Architecture, Jest, Detox, Maestro. For Expo also load expo."
+description: "Use when building, reviewing or testing React Native apps: navigation, FlatList/list performance, Reanimated, native modules, New Architecture, Jest, Detox, Maestro."
 ---
 # React Native
 
@@ -20,7 +20,7 @@ Read the RN version and whether the project uses Expo before suggesting native c
 ## Test
 - Jest + React Native Testing Library; query by role, label, text. Mock native modules at the edge; MSW for network.
 - E2E on simulator, emulator, device: Maestro or Detox. Cover login, core journey, permissions, deep link, offline.
-- CI: `tsc --noEmit`, ESLint, tests.
+- CI: `tsc --noEmit`, ESLint, tests. Expo projects: also `expo`.
 
 ## Pitfalls
 Judging performance on a debug build; OTA update that needs new native code; unmaintained native libs that break on New Architecture; fetch in `useEffect` without cancellation.

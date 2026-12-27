@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: "Use when reviewing a diff or pull request before merge, or checking your own changes for bugs: correctness, tests, security, design, performance, scope. Returns ranked findings and a verdict."
+description: "Use when reviewing a diff or pull request before merge, or checking your own changes for bugs: correctness, tests, security, design, performance, scope; ranked findings and a verdict."
 ---
 # Code review
 
@@ -9,8 +9,8 @@ description: "Use when reviewing a diff or pull request before merge, or checkin
 3. Read the diff (`git diff`, `git diff --staged`). Trace input to output.
 4. Check: **correctness** (edges, null, concurrency, cleanup), **tests** (new behavior covered, none weakened), **security** (validation, authz, secrets, injection), **design** (right layer, no needless abstraction), **performance** (N+1, unbounded work, main thread), **scope** (unrelated changes, new dependencies). Mobile: lifecycle, threading, permissions, old-version compatibility.
 5. Size: about 100 changed lines is good, 300 acceptable for one logical change, 1000 means ask to split. Check new dependencies: needed, maintained, licensed, audited.
-6. Be honest: no rubber-stamp LGTM, do not soften real bugs, quantify impact ("N+1 adds ~50 ms per row"). Defer to an author who has context you lack.
-7. AI-generated code needs more scrutiny, not less: it is confident and plausible. For a second opinion give the reviewer the artifact and the requirement, never your conclusion; a framed claim biases toward agreement.
+6. Be honest: no rubber-stamp LGTM, no softened bugs, quantify impact ("N+1 adds ~50 ms per row"). Defer to an author with context you lack.
+7. AI-generated code needs more scrutiny, not less: it is confident and plausible. Missing verification evidence (commands, tests) is a major finding. Depth follows risk: auth, payments, data, migrations, infra line by line. For a second opinion give the reviewer the artifact and the requirement, never your conclusion.
 8. Self-doubt pass: for each "looks fine", name how it could fail in production.
 
 ## Output

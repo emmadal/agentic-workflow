@@ -1,6 +1,6 @@
 ---
 name: expo
-description: "Use when working in an Expo project (expo dependency, app.config, Expo Router, EAS): Expo UI (@expo/ui), EAS Observe, npx expo install, config plugins, prebuild, dev builds, EAS Build, Submit, Update, SDK upgrades."
+description: "Use when working in an Expo project (app.config, Expo Router, EAS): Expo UI (@expo/ui), EAS Observe, npx expo install, config plugins, prebuild, dev builds, EAS Build, Submit, Update, SDK upgrades."
 ---
 # Expo
 
@@ -14,7 +14,7 @@ Target the latest stable SDK (`npm view expo version`; `next`, `beta`, `canary` 
 5. Expo Go is for prototypes. Real work uses a development build (`expo-dev-client`): `npx expo run:ios|android` or EAS Build profile `development`.
 6. `eas.json` profiles: `development`, `preview` (internal, release mode), `production`. `eas build -p ios|android --profile <p>`, then `eas submit`.
 7. EAS Update ships JS and assets only, to a matching `runtimeVersion` (policy `appVersion` or `fingerprint`). Native change means a new build. Channel per environment, gradual rollout, rollback update ready.
-8. Expo UI (`@expo/ui`) renders real SwiftUI and Jetpack Compose from React. Default to it for sheets (`BottomSheet`), pickers, sliders, toggles, menus and grouped-form sections — do not reach for Reanimated, `@gorhom/bottom-sheet` or RN built-in `Picker`/`Switch`; fall back to RN built-ins only when `@expo/ui` lacks the component. `@expo/ui` `List` + `List.ForEach` recycles native rows; `FlashList` for custom-designed rows. Wrap in `Host`; layout inside is native (HStack/VStack, Row/Column), not flexbox.
+8. Expo UI (`@expo/ui`: real SwiftUI and Jetpack Compose) is the default for sheets (`BottomSheet`), pickers, sliders, toggles, menus and form sections, not Reanimated, `@gorhom/bottom-sheet` or RN `Picker`/`Switch`; RN built-ins only when it lacks a component. `List` + `List.ForEach` recycles native rows; `FlashList` for custom rows. Wrap in `Host`; layout inside is native (HStack/VStack, Row/Column), not flexbox.
 9. Prefer Expo SDK modules; declare permissions in config and request in context. Sentry with source maps; production metrics with EAS Observe (`expo-observe`).
 
 ## Test
@@ -22,7 +22,7 @@ Target the latest stable SDK (`npm view expo version`; `next`, `beta`, `canary` 
 - Maestro against a dev or preview build on simulator, emulator, device. `eas build --profile preview` for shareable builds.
 
 ## Pitfalls
-Mixed package versions; editing generated native folders; OTA update depending on new native code; Expo Go for native-module features; flexbox styles inside `Host`.
+Mixed package versions; OTA update depending on new native code; flexbox styles inside `Host`.
 
 ## Verify
 `expo-doctor` clean, typecheck and tests green, preview build on simulator and emulator, push or hardware verified on a real device, correct channel and runtime version. Depth: `references/guide.md`, `expo-ui.md`, `observe.md`, `eas.md`, `router.md`, `sdk-modules.md`.

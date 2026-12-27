@@ -1,6 +1,6 @@
 ---
 name: git-workflow
-description: "Use when committing, branching, rebasing, resolving conflicts, splitting a large change into reviewable commits, or preparing a PR: atomic conventional commits and short-lived branches."
+description: "Use when committing, branching, rebasing, resolving conflicts, splitting a large change into reviewable commits, or preparing a PR: atomic conventional commits, short-lived branches."
 ---
 # Git workflow
 

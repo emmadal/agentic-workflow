@@ -1,6 +1,6 @@
 ---
 name: make-docx
-description: "Use when asked for a Word document or .docx from Markdown or notes: report, proposal, spec, letter or handout to edit in Word or Google Docs. Real headings, lists, tables, TOC, page numbers."
+description: "Use when asked for a Word document or .docx from Markdown or notes: report, proposal, spec, letter or handout for Word or Google Docs, with real headings, tables, TOC, page numbers."
 ---
 # make-docx
 
@@ -19,13 +19,13 @@ Markdown in, native Word document out, ready for people to edit: styles they can
 5. Report the path and warnings. Tell the user Word fills TOC page numbers when it asks to update fields on open; other editors show the TOC as links.
 
 ## Markdown features
-Front matter `title`, `subtitle`, `author`, `date`. Tables with alignment, task lists, nested lists, code blocks, quotes, links, `<!-- pagebreak -->`. Images: PNG, JPEG, GIF, local only, `{width=50%}` or `{width=full}`; convert SVG or WebP to PNG first. All flags: `python3 scripts/make_docx.py -h`.
+Front matter, tables, task lists, code, images and page breaks: `references/guide.md`. Flags: `python3 scripts/make_docx.py -h`.
 
 ## Safety
 Images outside the Markdown's folder and remote images are not embedded (placeholder plus warning; `--strict` fails instead). Raw HTML is kept as text. Only http, https and mailto links become hyperlinks.
 
-## Exit codes
-0 done · 2 bad arguments or missing input · 3 render or asset error.
+## Red flags
+Output never opened · remote images assumed embedded.
 
 ## Limits
-Layout is Word's, not print-perfect: for a fixed-layout deliverable use `make-pdf`. No syntax highlighting, footnotes or math. Style reference, edits after generation and pandoc fallback: `references/guide.md`.
+Layout is Word's, not print-perfect: for a fixed-layout deliverable use `make-pdf`. No syntax highlighting, footnotes or math. Exit codes, style reference, edits after generation and pandoc fallback: `references/guide.md`.

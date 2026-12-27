@@ -1,6 +1,6 @@
 ---
 name: flutter
-description: "Use when writing, reviewing or testing Flutter or Dart app code: widgets, MVVM with ChangeNotifier, Riverpod or Bloc, go_router, Pigeon platform channels, jank, widget, golden and integration_test tests."
+description: "Use when writing, reviewing or testing Flutter or Dart code: widgets, MVVM with ChangeNotifier, Riverpod or Bloc, go_router, Pigeon platform channels, jank, widget, golden and integration tests."
 ---
 # Flutter and Dart
 
@@ -22,10 +22,10 @@ Follows the Flutter team's app architecture guide and Effective Dart. First read
 - Unit: `test` + `mocktail` fakes. Widget: `testWidgets`, `pumpWidget`, find by key, text or semantics label, `pump` over `pumpAndSettle` for endless animations.
 - Golden: `matchesGoldenFile` with bundled fonts, generated on one OS in CI.
 - Device: `flutter test integration_test -d <device>`. `flutter test --coverage`.
-- Gate: `flutter analyze && dart format --set-exit-if-changed . && flutter test`.
+- Devices and E2E: `mobile-device-testing`. CI gate: `references/guide.md`.
 
 ## Pitfalls
-`setState` after dispose; `BuildContext` across async gaps; `shrinkWrap: true` on long lists; `Opacity` or clips inside animations; judging performance in debug mode.
+`setState` after dispose; `shrinkWrap: true` on long lists; `Opacity` or clips inside animations; judging performance in debug mode.
 
 ## Verify
 Analyzer and tests green; frame times checked in `--profile` mode on a real device with DevTools; run on an iOS simulator and an Android emulator. Code examples, folder layout, flavors, Pigeon and release steps: `references/guide.md`.

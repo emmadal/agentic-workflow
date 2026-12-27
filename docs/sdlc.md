@@ -8,14 +8,14 @@ Override per run with `model=` in `run_agent`. Use a smaller model only for bulk
 | Phase | Activities | Agent / skill | Exit criteria |
 |-------|-----------|---------------|---------------|
 | 1. Discover | Problem, users, constraints, success metrics | `/spec` | Spec approved, open questions closed |
-| 2. Design | Options, data model, API contracts, threat model, rollout plan | `architect`, `/adr` | ADR accepted for hard-to-reverse choices |
-| 3. Plan | Small tasks, dependencies, risks | `planner`, `/plan` | Plan approved |
+| 2. Design | Options, data model, API contracts, threat model, rollout plan | `architect`, `/tech-lead` (design doc), `/adr` | ADR accepted for hard-to-reverse choices |
+| 3. Plan | Small tasks, dependencies, risks, delivery forecast | `planner`, `/plan`, `/project-management` | Plan approved |
 | 4. Build | TDD, small slices, feature flags | `backend-engineer`, `frontend-engineer`, `mobile-engineer`, `implementer` | Tests, lint, types green |
 | 5. Verify | Test plan, regression, E2E, a11y, performance, security | `qa-engineer`, `test-engineer`, `security-auditor`, `/test-plan` | Test plan exit criteria met |
 | 6. Review | Fresh-context review, human review | `reviewer` | No blockers or majors, human approves |
 | 7. Release | CI green, staged rollout, rollback ready | `/ship` | Canary healthy, rollback tested |
 | 8. Operate | Monitoring, alerts, incident response, post-mortem | observability setup | SLOs tracked, alerts actionable |
-| 9. Learn | Retro, evals, update docs and prompts | evals | Lessons recorded |
+| 9. Learn | Retro, evals, update docs and prompts | evals, `/technical-writer` | Lessons recorded |
 
 ## Definition of ready
 

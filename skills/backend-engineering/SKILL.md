@@ -1,6 +1,6 @@
 ---
 name: backend-engineering
-description: "Use when implementing server-side code: services, database schemas and migrations, authentication, authorization, background jobs, caching, resilience. For endpoint contracts also use api-design."
+description: "Use when implementing server-side code: services, endpoint handlers, database schemas and migrations, authentication, authorization, background jobs, caching, resilience."
 ---
 # Backend engineering
 
@@ -10,10 +10,12 @@ description: "Use when implementing server-side code: services, database schemas
 4. **Migrations**: expand, migrate, contract. Backward compatible, reversible. Never drop or rename in the release that stops using the column.
 5. **Auth**: authenticate every route; authorize every object (IDOR), not just roles. Hash passwords with Argon2id or bcrypt. Short-lived tokens, rotated keys.
 6. **Input**: validate type, size and range at the boundary. Rate limit.
-7. **Resilience**: timeout on every outbound call, retry with backoff and jitter on idempotent calls only, circuit breakers, graceful shutdown, health and readiness probes, dead-letter queue for failed jobs.
+7. **Resilience**: timeout on every outbound call, retry with backoff and jitter on idempotent calls only, circuit breakers, graceful shutdown, health and readiness probes, dead-letter queue for failed jobs. Unexpected errors fail closed: deny, roll back.
 8. **Idempotency** for any write a client may retry.
 9. **Observability**: structured logs with request id, RED metrics, traces (`observability`). No PII or secrets in logs.
 10. **Config** from environment; secrets from a manager.
+
+Contracts: `api-design`; auth and input: `security-hardening`.
 
 ## Test
 Unit for domain logic; integration against a real database in a container; contract tests for consumers; load test the hot path before launch.

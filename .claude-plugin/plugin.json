@@ -1,7 +1,7 @@
 {
   "name": "agentic-workflow",
-  "version": "1.4.0",
-  "description": "51 skills and 11 role agents: spec to release, web (React, Angular, Vue, Svelte, Solid), mobile (Swift, Compose, KMP, Flutter, React Native), live QA, PDF and Word output.",
+  "version": "1.5.0",
+  "description": "54 skills and 11 role agents: spec to release, project and tech leadership, technical writing, web (React, Angular, Vue, Svelte, Solid), mobile (Swift, Compose, KMP, Flutter, React Native), live QA, PDF and Word output.",
   "author": {
     "name": "Emmanuel Dalougou"
   },

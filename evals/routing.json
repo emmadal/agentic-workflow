@@ -116,7 +116,9 @@
   "positive": [
    "Design the REST endpoints and error model for the orders service",
    "How should I version this API and handle pagination and idempotency",
-   "Review this OpenAPI contract for backward compatibility"
+   "Review this OpenAPI contract for backward compatibility",
+   "Add pagination to the list endpoint",
+   "Design an OpenAPI spec"
   ],
   "negative": [
    {
@@ -392,7 +394,9 @@
   "positive": [
    "The tests are failing with this stack trace, find the root cause",
    "The app crashes on launch and I don't know why",
-   "This behavior regressed and sometimes fails, reproduce and isolate it"
+   "This behavior regressed and sometimes fails, reproduce and isolate it",
+   "We have a production incident",
+   "Find the root cause of this bug"
   ],
   "negative": [
    {
@@ -453,7 +457,8 @@
    "Write a SwiftUI view with an Observable view model and async await",
    "Fix this Swift concurrency Sendable warning in my iOS app",
    "Store the token in Keychain and add XCTest tests for iOS",
-   "Adopt Swift 6.2 default MainActor isolation and mark heavy work @concurrent"
+   "Adopt Swift 6.2 default MainActor isolation and mark heavy work @concurrent",
+   "Write XCTest cases for my view model"
   ],
   "negative": [
    {
@@ -482,7 +487,8 @@
    "Build a Jetpack Compose screen with state hoisting and Material 3",
    "Fix excessive recomposition in this LazyColumn",
    "Write Compose UI tests with semantics",
-   "Migrate this Compose app to Navigation 3 with an adaptive list-detail layout"
+   "Migrate this Compose app to Navigation 3 with an adaptive list-detail layout",
+   "Support window size classes on foldables"
   ],
   "negative": [
    {
@@ -615,12 +621,19 @@
   "positive": [
    "Turn these meeting notes into minutes with action items and owners",
    "Draft a polite reply to this email asking for a deadline extension",
-   "Plan my week with time blocks around these meetings and tasks"
+   "Plan my week with time blocks around these meetings and tasks",
+   "Help me with administrative tasks this week",
+   "Summarize this meeting",
+   "Give me a summary of this call"
   ],
   "negative": [
    {
     "prompt": "Hold me accountable to my goals and check in weekly",
     "owner": "accountability"
+   },
+   {
+    "prompt": "Write the OpenAPI contract for the orders endpoint",
+    "owner": "api-design"
    }
   ]
  },
@@ -657,7 +670,8 @@
   "positive": [
    "Build a Flutter screen with a ChangeNotifier view model and go_router",
    "Fix setState called after dispose in this Flutter widget",
-   "Write widget and golden tests for my Dart Flutter app"
+   "Write widget and golden tests for my Dart Flutter app",
+   "Set up a platform channel between Dart and Swift"
   ],
   "negative": [
    {
@@ -733,6 +747,117 @@
    {
     "prompt": "Export this markdown to PDF",
     "owner": "make-pdf"
+   }
+  ]
+ },
+ {
+  "skill": "project-management",
+  "positive": [
+   "Write a weekly status report for the payments project with RAG status and top risks",
+   "When will we finish the remaining 40 backlog items? Forecast the delivery date from our weekly throughput",
+   "Set up a project charter and a RAID log for the data platform program",
+   "A stakeholder wants to add a feature mid-project, prepare a change request showing the scope trade-off",
+   "Our launch is slipping, what should I tell the sponsor?",
+   "Plan the project kickoff meeting",
+   "Run a kickoff for the data platform program"
+  ],
+  "negative": [
+   {
+    "prompt": "Break this approved spec into small ordered tasks with verification steps",
+    "owner": "plan"
+   },
+   {
+    "prompt": "Hold me accountable to my goal of running three times a week",
+    "owner": "accountability"
+   },
+   {
+    "prompt": "Take minutes and action items from this meeting transcript",
+    "owner": "secretary"
+   },
+   {
+    "prompt": "Prepare the production launch with a staged rollout and rollback plan",
+    "owner": "release"
+   }
+  ]
+ },
+ {
+  "skill": "tech-lead",
+  "positive": [
+   "Review this design doc for the new notification service before the team builds it",
+   "We have too much tech debt, help me build a debt register and a paydown plan",
+   "Write a policy for how our team uses AI coding agents and how their pull requests get reviewed",
+   "As tech lead, our DORA lead time keeps growing and code review is the bottleneck, what should I change?"
+  ],
+  "negative": [
+   {
+    "prompt": "Review this pull request diff for bugs before merge",
+    "owner": "code-review"
+   },
+   {
+    "prompt": "Record why we chose Postgres over DynamoDB as an architecture decision",
+    "owner": "adr"
+   },
+   {
+    "prompt": "Write an email to the team about the offsite",
+    "owner": "secretary"
+   },
+   {
+    "prompt": "Email the team lead about my vacation",
+    "owner": "secretary"
+   },
+   {
+    "prompt": "Draft a message to my team lead about missing the deadline",
+    "owner": "secretary"
+   },
+   {
+    "prompt": "Write a Slack message to my team lead",
+    "owner": "secretary"
+   }
+  ]
+ },
+ {
+  "skill": "technical-writer",
+  "positive": [
+   "Rewrite our README so a new contributor can get started in fifteen minutes",
+   "Write a how-to guide and a runbook for rotating the database credentials",
+   "Restructure our docs site with Diataxis into tutorials, how-to guides, reference and explanation",
+   "Write the release notes and the changelog entry for version 2.0",
+   "Write API documentation for our SDK",
+   "Write a README for this repo",
+   "Write a runbook for the payments service",
+   "Write release notes for version 3.1",
+   "Write a tutorial for new users",
+   "Write an incident runbook for the database failover",
+   "Create a README"
+  ],
+  "negative": [
+   {
+    "prompt": "Export this Markdown report to a PDF with a cover page and page numbers",
+    "owner": "make-pdf"
+   },
+   {
+    "prompt": "Draft a reply to this customer email",
+    "owner": "secretary"
+   },
+   {
+    "prompt": "Write a design doc for the search service",
+    "owner": "tech-lead"
+   },
+   {
+    "prompt": "Write unit tests for the date parser",
+    "owner": "test-driven-development"
+   },
+   {
+    "prompt": "Write the feature in thin slices and commit each one",
+    "owner": "incremental-implementation"
+   },
+   {
+    "prompt": "Write a release checklist for the production launch",
+    "owner": "release"
+   },
+   {
+    "prompt": "Write a function that parses ISO dates, failing unit test first",
+    "owner": "test-driven-development"
    }
   ]
  }

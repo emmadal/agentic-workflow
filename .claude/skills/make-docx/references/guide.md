@@ -19,6 +19,9 @@ Loaded on demand from SKILL.md.
 
 Footer: "Page N of M" fields. Header: document title (`--no-header` to remove), plus the watermark when requested. Cover pages use a different first-page header and footer, so the cover stays clean.
 
+## Markdown features
+Front matter `title`, `subtitle`, `author`, `date`. Tables with alignment, task lists, nested lists, code blocks, quotes, links, `<!-- pagebreak -->`. Images: PNG, JPEG, GIF, local only, `{width=50%}` or `{width=full}`; convert SVG or WebP to PNG first. All flags: `python3 scripts/make_docx.py -h`.
+
 ## Table of contents
 `--toc` inserts a real Word TOC field whose cached result is a list of links to every heading. Word asks to update fields on open and then adds page numbers; Google Docs, Pages and LibreOffice show the cached links.
 
@@ -35,6 +38,10 @@ With python-docx available: `python -c "import docx; d=docx.Document('out.docx')
 
 ## When to use pandoc instead
 If `pandoc` is installed and the user needs footnotes, citations, math or a corporate template: `pandoc doc.md -o out.docx --reference-doc=template.docx --toc`. The built-in script stays the default because it needs nothing but Python.
+
+## Exit codes
+
+0 done · 2 bad arguments or missing input · 3 render or asset error.
 
 ## Limits
 - Images: local PNG, JPEG and GIF only. Convert SVG and WebP to PNG (`sips -s format png in.svg --out out.png` on macOS, `rsvg-convert` or Inkscape elsewhere).

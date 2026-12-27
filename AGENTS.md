@@ -16,6 +16,7 @@ Flow: `discover` → `spec` → `plan` → `incremental-implementation` + `test-
 Pause or resume: `context-save` writes a checkpoint to `.context/checkpoints/`, `context-restore` loads it.
 Mobile: start with `mobile-engineering`; run and test with `mobile-device-testing`.
 QA on a running product (find, fix, prove): `qa` for web, API, CLI; `ios-qa`, `android-qa` for apps. Documents: `make-pdf`, `make-docx`.
+Lead and document: `project-management` (status, RAID, forecasts), `tech-lead` (design docs, debt, agent policy), `technical-writer` (docs people and agents can follow).
 Agents: `planner` `explorer` `architect` (read-only), `reviewer` `security-auditor` (no edits), `implementer` `backend-engineer` `frontend-engineer` `mobile-engineer` `test-engineer` `qa-engineer` (write). Writer and reviewer differ. No sub-agents? Follow the same rules inline.
 
 ## Commands
