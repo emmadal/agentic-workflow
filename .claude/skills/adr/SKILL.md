@@ -1,6 +1,6 @@
 ---
 name: adr
-description: "Use when making a decision that is costly to reverse (framework, data model, API shape, architecture), or documenting why something was designed that way. Not for routine choices."
+description: "Use when making a costly-to-reverse decision (framework, data model, API shape, architecture) or documenting why something was designed that way. Not for routine choices."
 ---
 # ADR
 

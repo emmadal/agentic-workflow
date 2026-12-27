@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: "Use when reviewing a diff or pull request before merge, or checking your own changes for bugs: correctness, tests, security, design, performance, scope. Returns ranked findings and a verdict."
+description: "Use when reviewing a diff or pull request before merge, or checking your own changes for bugs: correctness, tests, security, design, performance, scope; ranked findings and a verdict."
 ---
 # Code review
 

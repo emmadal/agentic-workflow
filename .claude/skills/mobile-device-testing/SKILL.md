@@ -1,6 +1,6 @@
 ---
 name: mobile-device-testing
-description: "Use when you must run, test, debug or capture evidence for a mobile app on an iOS simulator, Android emulator or real device: xcodebuild, Gradle, Maestro, Detox, screenshots, logs, crashes."
+description: "Use when running, testing, debugging or capturing evidence for a mobile app on an iOS simulator, Android emulator or real device: xcodebuild, Gradle, Maestro, Detox, logs, crashes."
 ---
 # Mobile device testing
 

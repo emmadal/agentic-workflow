@@ -1,6 +1,6 @@
 ---
 name: test-plan
-description: "Use when a feature needs a risk-based test plan before release: levels, cases, environments, devices and OS versions, non-functional checks, exit criteria. Writes the plan, not the tests."
+description: "Use when a feature needs a risk-based test plan before release: levels, cases, environments, devices and OS versions, non-functional checks, exit criteria. Plan only, not tests."
 ---
 # Test plan
 

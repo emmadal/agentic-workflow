@@ -1,6 +1,6 @@
 ---
 name: qa-testing
-description: "Use when designing or reviewing a test strategy, fixing flaky tests, closing coverage gaps, or judging release readiness for any stack. For mobile also use mobile-device-testing."
+description: "Use when designing or reviewing a test strategy, fixing flaky tests, closing coverage gaps, or judging release readiness for any stack."
 ---
 # QA and testing
 

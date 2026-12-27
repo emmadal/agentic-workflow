@@ -1,6 +1,6 @@
 ---
 name: migration
-description: "Use when removing, replacing or upgrading code, a legacy module, API, dependency, schema or platform: inventory consumers, migrate in steps, expand-migrate-contract, then delete the old path."
+description: "Use when removing, replacing or upgrading code, a legacy module, API, dependency, schema or platform: inventory consumers, expand-migrate-contract in steps, delete the old path."
 ---
 # Migration and deprecation
 

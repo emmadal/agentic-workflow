@@ -1,6 +1,6 @@
 ---
 name: flutter
-description: "Use when writing, reviewing or testing Flutter or Dart app code: widgets, MVVM with ChangeNotifier, Riverpod or Bloc, go_router, Pigeon platform channels, jank, widget, golden and integration_test tests."
+description: "Use when writing, reviewing or testing Flutter or Dart code: widgets, MVVM with ChangeNotifier, Riverpod or Bloc, go_router, Pigeon, jank, widget, golden and integration tests."
 ---
 # Flutter and Dart
 

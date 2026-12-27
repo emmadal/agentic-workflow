@@ -1,6 +1,6 @@
 ---
 name: ship
-description: "Use when a change is implemented and ready to verify, review and open as a pull request: runs checks, independent review, commits, pushes the branch, opens a short PR. Never merges."
+description: "Use when a change is ready to verify, review and open as a pull request: runs checks, independent review, commits, pushes the branch, opens a short PR. Never merges."
 ---
 # Ship
 

@@ -1,6 +1,6 @@
 ---
 name: spec
-description: "Use when starting a feature, fix or change with no written acceptance criteria. Produces goals, non-goals, testable criteria, edge cases, rollout and open questions. Skip for trivial edits."
+description: "Use when starting a feature, fix or change with no written acceptance criteria: goals, non-goals, testable criteria, edge cases, rollout, open questions. Skip for trivial edits."
 ---
 # Spec
 

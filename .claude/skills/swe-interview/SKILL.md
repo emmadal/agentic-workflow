@@ -1,6 +1,6 @@
 ---
 name: swe-interview
-description: "Use when the user prepares for a software engineering interview or a mock: coding, system design, behavioral or take-home, with a question plan, live practice, rubric scoring, targeted study plan."
+description: "Use when preparing for a software engineering interview or mock: coding, system design, behavioral or take-home; live practice, rubric scoring, study plan."
 ---
 # Software engineering interview
 

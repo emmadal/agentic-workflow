@@ -1,6 +1,6 @@
 ---
 name: backend-engineering
-description: "Use when implementing server-side code: services, database schemas and migrations, authentication, authorization, background jobs, caching, resilience. For endpoint contracts also use api-design."
+description: "Use when implementing server-side code: services, database schemas and migrations, authentication, authorization, background jobs, caching, resilience."
 ---
 # Backend engineering
 
