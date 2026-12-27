@@ -117,7 +117,8 @@
    "Design the REST endpoints and error model for the orders service",
    "How should I version this API and handle pagination and idempotency",
    "Review this OpenAPI contract for backward compatibility",
-   "Add pagination to the list endpoint"
+   "Add pagination to the list endpoint",
+   "Design an OpenAPI spec"
   ],
   "negative": [
    {
@@ -394,7 +395,8 @@
    "The tests are failing with this stack trace, find the root cause",
    "The app crashes on launch and I don't know why",
    "This behavior regressed and sometimes fails, reproduce and isolate it",
-   "We have a production incident"
+   "We have a production incident",
+   "Find the root cause of this bug"
   ],
   "negative": [
    {
@@ -621,7 +623,8 @@
    "Draft a polite reply to this email asking for a deadline extension",
    "Plan my week with time blocks around these meetings and tasks",
    "Help me with administrative tasks this week",
-   "Summarize this meeting"
+   "Summarize this meeting",
+   "Give me a summary of this call"
   ],
   "negative": [
    {
