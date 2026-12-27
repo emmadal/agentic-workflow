@@ -2,18 +2,18 @@
 
 agentic-workflow transforms Claude Code, Codex, Gemini CLI, OpenCode, and Cursor into a versatile AI-powered workforce through a collection of specialized skills, role-based agents, and structured workflows.
 
-It brings together software engineering, product discovery, technical planning, test-driven development, code review, quality assurance, and release management, alongside business operations such as accounting, administrative assistance, and secretarial tasks.
+It brings together software engineering, product discovery, technical planning, project management, technical leadership, technical writing, test-driven development, code review, quality assurance, and release management, alongside business operations such as accounting, administrative assistance, and secretarial tasks.
 
 With specialized capabilities spanning frontend, backend, mobile development, finance, and administration, agentic-workflow helps AI coding tools handle complex tasks through structured processes, domain-specific expertise, and consistent execution.
 
-51 skills and 11 role agents, plain Markdown, written once and generated for every tool.
+54 skills and 11 role agents, plain Markdown, written once and generated for every tool.
 
 Built and maintained by [Emmanuel Dalougou](https://github.com/emmadal). It is the workflow I use every day to ship web and mobile products with AI agents, packaged so you can install it in a minute.
 
 **Who this is for:**
 - **Solo builders and founders** who want a disciplined process instead of a blank prompt
 - **Mobile teams** shipping SwiftUI, Jetpack Compose, Kotlin Multiplatform, Flutter, React Native or Expo apps
-- **Tech leads** who want spec-first work, small reviewed slices and evidence on every change
+- **Tech leads and project leads** who want spec-first work, small reviewed slices, honest forecasts and evidence on every change
 
 ## Why use it
 
@@ -21,7 +21,7 @@ Built and maintained by [Emmanuel Dalougou](https://github.com/emmadal). It is t
 - **Proof, not promises.** Tests fail first, bugs are reproduced before they are fixed, and "it works" means it ran.
 - **Evidence flows forward.** The spec feeds the plan, the plan feeds the tasks, review and QA findings become tests, and `/ship` refuses to open a pull request while a gate is red.
 - **Current platform practices.** Each platform skill follows its vendor's guidance today: Apple for Swift, Google for Compose and Android, JetBrains for KMP, the Flutter team for Flutter, Expo for the latest stable SDK.
-- **Cheap to keep loaded.** About 70 tokens per skill sit in context; the detail loads only when a task needs it.
+- **Cheap to keep loaded.** About 60 tokens per skill sit in context; the detail loads only when a task needs it.
 - **One source, every tool.** Claude Code, Codex, Gemini CLI, OpenCode and Cursor read the same skills.
 
 ## Quick start
@@ -101,6 +101,14 @@ agentic-workflow is a process, not a pile of prompts. The skills run in the orde
 | `/ship` | **Release Engineer** | Runs every check, gets an independent review, commits, pushes the branch and opens a short pull request. Never merges. |
 | `/release` | **Launch Manager** | Pre-launch checklist, staged rollout, monitoring, rollback plan, post-launch review, for the web and the app stores. |
 | `/context-save`, `/context-restore` | **Chief of Staff** | Saves a checkpoint (goal, decisions, remaining work, git state) and resumes exactly where you stopped, even in a new session. |
+
+### Leadership and documentation
+
+| Skill | Your specialist | What it does |
+|-------|-----------------|--------------|
+| `/project-management` | **Project Manager** | Charter, outcome roadmap, RAID log, status that leads with the decision needed, change control, go/no-go. A Monte Carlo script turns weekly throughput into 50/70/85/95% delivery forecasts instead of a single guessed date. |
+| `/tech-lead` | **Tech Lead** | Design docs and RFCs with a review checklist, reversibility-based decisions, tech debt register, build vs buy, risk-tiered review, an AI coding agent policy, DORA metrics, onboarding. |
+| `/technical-writing` | **Technical Writer** | Diataxis (tutorial, how-to, reference, explanation), verified samples, plain language, docs-as-code CI with Vale and link checks, `llms.txt` and Markdown pages for AI agents, templates from README to runbook. |
 
 ### Mobile
 
@@ -202,8 +210,8 @@ skills/  agents/                                       plugin and extension root
 
 - **Descriptions are triggers.** Each skill has one line that starts with "Use when ...", so the model picks the right skill without reading the others.
 - **Bodies are short.** A `SKILL.md` body is 400 words or less. Depth lives in `references/` and loads only when the task needs it. Helper scripts live in `scripts/`.
-- **Routing is tested.** 143 prompts run on every pull request: 97.9% pick the right skill first, 100% within the top three, and 49 of 49 negative prompts go elsewhere.
-- **The cost is measured.** All descriptions plus `AGENTS.md` come to about 3,100 tokens for 51 skills; loading one skill averages about 440 tokens. Method and comparison in [`docs/benchmarks.md`](docs/benchmarks.md).
+- **Routing is tested.** 172 prompts run on every pull request: 100% pick the right skill first, 100% within the top three, and 62 of 62 negative prompts go elsewhere.
+- **The cost is measured.** All descriptions plus `AGENTS.md` come to about 3,200 tokens for 54 skills; loading one skill averages about 450 tokens. Method and comparison in [`docs/benchmarks.md`](docs/benchmarks.md).
 - **CI keeps it honest.** Lint, the skill validator, a drift check on every generated file, the routing eval, tests with a coverage floor, `pip-audit` and `bandit`.
 
 ## Docs
