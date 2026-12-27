@@ -15,6 +15,8 @@ description: "Use when implementing server-side code: services, database schemas
 9. **Observability**: structured logs with request id, RED metrics, traces (`observability`). No PII or secrets in logs.
 10. **Config** from environment; secrets from a manager.
 
+Contracts: `api-design`; auth and input: `security-hardening`.
+
 ## Test
 Unit for domain logic; integration against a real database in a container; contract tests for consumers; load test the hot path before launch.
 

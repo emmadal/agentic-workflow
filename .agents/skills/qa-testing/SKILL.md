@@ -13,6 +13,8 @@ description: "Use when designing or reviewing a test strategy, fixing flaky test
 7. **Gates in CI**: lint, types, tests, a coverage floor, dependency and static security scans. Coverage is a signal, not a goal. Mutation testing (Stryker, PIT, mutmut) or property-based tests for critical logic and AI-written tests.
 8. **Non-functional**: performance, accessibility, security. LLM features: graded eval set in CI, pass rate tracked per model or prompt change.
 
+Plan doc `test-plan`; devices `mobile-device-testing`; live QA `qa`.
+
 ## Release report
 Tested, not tested, open defects with severity, residual risk, go or no-go.
 

@@ -15,7 +15,7 @@ description: "Use when reviewing code for vulnerabilities or when it handles log
 9. **Mobile**: Keychain or Keystore, no secrets in the bundle, validate deep links and intents, `exported` set deliberately, release builds not debuggable, certificate pinning only with a rotation plan.
 10. **Errors** fail closed (OWASP A10:2025): generic message to the user, detail in server logs.
 11. **Ask a human first** for new auth flows, sensitive data categories, external integrations, CORS, upload handlers, rate limits, elevated permissions.
-12. **AI and agents** (OWASP LLM and Agentic Top 10, 2026): model, tool and retrieved content is untrusted; least agency per tool; human approval for destructive actions; vet MCP servers like dependencies; no secrets in prompts.
+12. **AI and agents** (OWASP Top 10 for LLM 2025, Agentic 2026): model, tool and retrieved content is untrusted; least agency per tool; human approval for destructive actions; vet MCP servers like dependencies; no secrets in prompts.
 13. Check against OWASP Top 10:2025 (web) and MASVS (mobile).
 
 ## Red flags

@@ -8,6 +8,9 @@ Loaded on demand from SKILL.md.
 3. Headless Chrome, Chromium, Edge or Brave prints it with `--print-to-pdf`, a throwaway profile, `--no-pdf-header-footer` and `--generate-pdf-document-outline` (PDF bookmarks). Page numbers and the running header come from CSS `@page` margin boxes (Chrome 131+).
 4. When `pdftotext` (poppler) exists, the script counts extractable words as a copy-paste check.
 
+## Markdown features
+Front matter `title`, `subtitle`, `author`, `date`. Tables, task lists, code blocks, quotes, footnote-free links, `<!-- pagebreak -->`. Images: `![Chart](chart.png){width=60%}` or `{width=full}`; local files inline. Each H1 starts a new page (`--no-chapter-breaks` to stop). All flags: `python3 scripts/make_pdf.py -h`.
+
 ## Layout recipes
 | Want | Flags or Markdown |
 |---|---|

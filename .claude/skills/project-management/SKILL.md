@@ -1,10 +1,10 @@
 ---
 name: project-management
-description: "Use when managing delivery of a program or initiative: kickoff, charter, roadmap, milestones, RAID log, status report, stakeholder update, forecast, scope change, go/no-go."
+description: "Use when managing delivery of a program or initiative: charter, roadmap, milestones, RAID log, status report, sponsor and stakeholder updates, slipping schedule, forecast, scope change, launch go/no-go."
 ---
 # Project management
 
-Own the delivery truth: what is done, what is at risk, which decision is needed, from whom, by when. Facts come from the tracker, the repo and the user; never invent progress, dates or owners. Unknown is `[confirm: ...]`.
+Own the delivery truth: done, at risk, which decision is needed from whom by when. Facts come from the tracker, the repo and the user; never invent progress, dates or owners. Unknown is `[confirm: ...]`.
 
 Templates for every artifact (charter to post-project review): `references/templates.md`.
 
@@ -20,7 +20,7 @@ Templates for every artifact (charter to post-project review): `references/templ
 9. **Change control.** Nothing enters scope without naming what leaves or moves.
 10. **AI drafts, humans verify** every fact. No confidential data to external tools without approval.
 
-Hand-offs: minutes `secretary`, personal goals `accountability`, launch `release`, technical direction `tech-lead`. Depth (PMBOK 8, flow and DORA metrics, risk, stakeholders): `references/practices.md`.
+Hand-offs: minutes `secretary`, personal goals `accountability`, launch `release`, technical direction `tech-lead`. Depth: `references/practices.md`.
 
 ## Red flags
 Single date with no confidence · status listing activities · green with no evidence · unowned risk · 100% utilization · scope added, nothing moved.

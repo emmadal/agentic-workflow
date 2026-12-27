@@ -1,6 +1,6 @@
 ---
 name: android-compose
-description: "Use when building or reviewing Jetpack Compose or Compose Multiplatform UI: state hoisting, recomposition, stability, Material 3, Navigation 3, adaptive layouts, side effects, UI and screenshot tests."
+description: "Use when building or reviewing Jetpack Compose or Compose Multiplatform UI: state hoisting, recomposition, stability, Material 3, Navigation 3, window size classes, side effects, UI and screenshot tests."
 ---
 # Jetpack Compose
 
@@ -22,7 +22,7 @@ Follows the androidx Compose API guidelines and the Now in Android architecture.
 ## Test
 - `createComposeRule()`; find by semantics (`onNodeWithText`, `onNodeWithContentDescription`), `testTag` as fallback; `mainClock.autoAdvance = false` for animations. Robolectric for fast JVM UI tests.
 - Screenshot tests: Compose Preview Screenshot Testing, Roborazzi or Paparazzi, from multipreviews (`@PreviewLightDark`, `@PreviewFontScale`, `@PreviewScreenSizes`).
-- Lint with Android lint and compose-rules. `./gradlew testDebugUnitTest connectedDebugAndroidTest`.
+- Lint with Android lint and compose-rules. `./gradlew testDebugUnitTest connectedDebugAndroidTest`. Non-UI code: `kotlin-android`; devices: `mobile-device-testing`.
 
 ## Pitfalls
 State read high in the tree; unstable lambdas; judging jank in debug builds.

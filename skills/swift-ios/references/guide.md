@@ -28,6 +28,7 @@ Loaded on demand from SKILL.md. Sources: Swift API Design Guidelines, The Swift 
 ## SwiftUI and Observation
 - `@Observable final class` view models; properties are tracked per access, so views only re-render for what they read. Use `@ObservationIgnored` for caches.
 - Ownership: `@State private var model = Model()` in the owning view; pass the instance down; `@Bindable var model` where bindings are needed; `@Environment(Model.self)` for app-wide dependencies.
+- Lazy `@State` (Xcode 27 SDK): `State` is now a macro, so a class stored in `@State` is created once per view lifetime instead of on every parent re-render ([WWDC26 SwiftUI guide](https://developer.apple.com/wwdc26/guides/swiftui/)). Apps built with older SDKs still evaluate the initializer each time the view struct is recreated: keep `init` cheap and side-effect free.
 - Identity: stable `id` in `ForEach`; avoid conditional view identity flips (`if` that swaps whole hierarchies) when a modifier would do.
 - Lists: `List` or `LazyVStack` for large data; avoid `GeometryReader` in rows.
 - Previews: `#Preview` with fixtures for loading, empty, error, long text, largest Dynamic Type, dark mode; `@Previewable @State` for interactive previews.

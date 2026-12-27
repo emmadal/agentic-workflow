@@ -12,7 +12,7 @@ Write `docs/specs/<slug>.test-plan.md`:
 3. **Cases**: from acceptance criteria, then negative paths, boundaries, permissions, interruptions, concurrency.
 4. **Environments and data**: OS versions, device classes, locales, networks, accounts, seed data.
 5. **Non-functional**: performance budgets, accessibility, security, battery and memory for apps.
-6. **Exit criteria**: exactly what must pass to release.
+6. **Exit criteria** with numbers: 0 open P1 defects, crash-free sessions at or above target, p95 within budget, AI features at their eval pass rate.
 7. **Rollback check**: how to prove rollback works.
 
 ## Red flags

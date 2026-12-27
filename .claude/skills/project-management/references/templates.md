@@ -18,6 +18,28 @@ Copy, fill, delete what does not apply. Keep each to one screen. Write absolute 
 **Cadence:** status <day>, demo <day>, RAID review <day>.
 ```
 
+## Kickoff agenda (60 minutes)
+
+```markdown
+1. Why now: problem, outcome metric, appetite (5 min, sponsor)
+2. Scope: in, out, non-goals; open questions with owners (15 min)
+3. Milestones and first forecast range; what would move it (10 min)
+4. Roles: DACI for the top decisions, RACI only where needed (10 min)
+5. Top risks and dependencies into the RAID log (10 min)
+6. Working agreement: cadence, channels, status day, definition of done (5 min)
+7. Decisions and actions read back: owner, date (5 min)
+```
+
+## Roadmap (Now, Next, Later)
+
+```markdown
+| Now (committed, this quarter) | Next (planned, ranked) | Later (ideas, no dates) |
+|-------------------------------|------------------------|-------------------------|
+| <outcome>: <milestone>, 85% date | <outcome> | <problem worth solving> |
+```
+
+Only Now carries dates, and every date is a forecast range. Items move right to left as evidence arrives; review monthly with the sponsor.
+
 ## Weekly status
 
 ```markdown

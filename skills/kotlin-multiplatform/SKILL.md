@@ -15,6 +15,7 @@ Follows JetBrains' KMP documentation and recommended project structure. First re
 6. Swift API: export a small facade with simple types; `@Throws` on every function Swift calls that can fail (otherwise the exception crashes the app); `@ObjCName`, `@HiddenFromObjC`, `@ShouldRefineInSwift` to shape names. Bridge `suspend` and `Flow` with SKIE or KMP-NativeCoroutines. Swift export is Alpha: evaluate, do not ship on it.
 7. iOS integration: `embedAndSignAppleFrameworkForXcode` for local builds, an XCFramework via Swift Package Manager for distribution. CocoaPods is being phased out; do not start new projects on it.
 8. Concurrency: suspend APIs are main-safe; inject dispatchers; never block the iOS main thread.
+9. Secrets in Keychain and Keystore behind an interface, never in `commonMain`.
 
 ## Test
 - `commonTest`: `kotlin.test`, `runTest`, Turbine, fakes for platform interfaces. Compose Multiplatform UI: `runComposeUiTest {}`.

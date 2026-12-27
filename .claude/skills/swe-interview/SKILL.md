@@ -23,15 +23,8 @@ Target role and level, company style if known, interview date, weak areas. Unkno
 ## Score (1 to 4 each)
 Problem solving, correctness, communication, design or trade-offs, testing. Coding adds complexity analysis. Behavioral adds specificity and impact. Rubrics: `references/rubrics.md`.
 
-## Feedback format
-```markdown
-**Verdict:** hire / lean hire / lean no / no hire (and level fit)
-**Scores:** ...
-**Strong:** 2 specifics
-**Fix first:** the 1 to 3 gaps that cost most, each with an example from this session
-**Better answer:** concise model solution or rewrite
-**Drill:** 3 targeted exercises
-```
+## Feedback
+Verdict and level fit, scores, 2 strengths, the 1-3 gaps that cost most (with examples from this session), a better answer, 3 drills. Template: `references/rubrics.md`.
 
 ## Rules
 - Accurate over encouraging. Cite what the user actually said or wrote.

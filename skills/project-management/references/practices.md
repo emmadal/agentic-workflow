@@ -2,7 +2,7 @@
 
 ## Frameworks and how to use them
 
-- **PMBOK Guide 8th edition (PMI, November 2025)** keeps the principles-and-performance-domains model of the 7th edition in a slimmer form (PMI states six principles and seven performance domains) and expects you to tailor process to the project. Use it as a checklist of areas to cover, not a process to run step by step. Its predecessor stays on sale until July 2026; check PMI for exam alignment before advising certification candidates.
+- **PMBOK Guide 8th edition (PMI, November 2025)** keeps the principles-and-performance-domains model of the 7th edition in a slimmer form (PMI states six principles and seven performance domains) and expects you to tailor process to the project. It also brings back process guidance, organized by focus area, as options to tailor rather than steps to run in order. Use it as a checklist of areas to cover. Check PMI for exam alignment before advising certification candidates.
 - **Agile and flow (Scrum, Kanban).** Most software projects run iteratively. Kanban flow metrics are the most useful planning data a PM has: throughput, cycle time, work item age, work in progress.
 - **Shape Up style appetite.** Fix time and team, vary scope. A circuit breaker at the end of the cycle: unfinished work is re-pitched, not auto-extended.
 - **Outcome roadmaps.** Now / Next / Later with each item tied to a metric. Dates only where an external commitment requires one (contract, event, regulation).

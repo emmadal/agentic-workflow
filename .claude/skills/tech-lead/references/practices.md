@@ -30,7 +30,7 @@ Open-source dependency checks: maintained (recent releases, more than one mainta
 
 ```markdown
 - Definition of done: criteria met, tests, docs, observability, flag or backward compatible, reviewed, deployed to staging.
-- PRs: about 400 changed lines max; one logical change; draft until CI is green.
+- PRs: about 300 changed lines max (review quality drops past that); one logical change; draft until CI is green.
 - Review: first response within 1 business day; author resolves or explains every comment; two reviewers for high-risk tiers.
 - Branching: trunk-based, short-lived branches, no direct pushes to main, no force-push on shared branches.
 - On-call: rotation of at least 5 people, handoff notes, paid or time-off compensation, actionable alerts only.
@@ -83,7 +83,7 @@ Roles for a serious incident: incident commander (coordinates, decides), operati
 - Day 1: access, local setup works from the README in under an hour (fix the README if not), buddy assigned.
 - Week 1: first small PR merged; shadow on-call or a deploy.
 - Weeks 2-3: a scoped feature with a design note; pair with two different people.
-- Week 4: own a small area; give feedback on onboarding docs (`technical-writing`).
+- Week 4: own a small area; give feedback on onboarding docs (`technical-writer`).
 
 ## Growing people
 

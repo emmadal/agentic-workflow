@@ -20,7 +20,7 @@ Follows Google's app architecture guide. Check `minSdk`, `targetSdk` and version
 ## Test
 - Unit: `runTest`, Turbine for Flow, fakes over mocks. `./gradlew testDebugUnitTest`
 - Instrumented: `./gradlew connectedDebugAndroidTest`; CI with Gradle Managed Devices.
-- Lint, detekt or ktlint, StrictMode in debug, LeakCanary in debug.
+- Lint, detekt or ktlint, StrictMode in debug, LeakCanary in debug. Compose UI: `android-compose`.
 
 ## Pitfalls
 Collecting Flow without lifecycle; swallowing `CancellationException`; R8 keep rules untested; blocking the main thread; exported components without permission.

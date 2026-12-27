@@ -15,7 +15,7 @@ Override per run with `model=` in `run_agent`. Use a smaller model only for bulk
 | 6. Review | Fresh-context review, human review | `reviewer` | No blockers or majors, human approves |
 | 7. Release | CI green, staged rollout, rollback ready | `/ship` | Canary healthy, rollback tested |
 | 8. Operate | Monitoring, alerts, incident response, post-mortem | observability setup | SLOs tracked, alerts actionable |
-| 9. Learn | Retro, evals, update docs and prompts | evals, `/technical-writing` | Lessons recorded |
+| 9. Learn | Retro, evals, update docs and prompts | evals, `/technical-writer` | Lessons recorded |
 
 ## Definition of ready
 

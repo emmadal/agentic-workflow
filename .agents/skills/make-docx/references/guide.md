@@ -19,6 +19,9 @@ Loaded on demand from SKILL.md.
 
 Footer: "Page N of M" fields. Header: document title (`--no-header` to remove), plus the watermark when requested. Cover pages use a different first-page header and footer, so the cover stays clean.
 
+## Markdown features
+Front matter `title`, `subtitle`, `author`, `date`. Tables with alignment, task lists, nested lists, code blocks, quotes, links, `<!-- pagebreak -->`. Images: PNG, JPEG, GIF, local only, `{width=50%}` or `{width=full}`; convert SVG or WebP to PNG first. All flags: `python3 scripts/make_docx.py -h`.
+
 ## Table of contents
 `--toc` inserts a real Word TOC field whose cached result is a list of links to every heading. Word asks to update fields on open and then adds page numbers; Google Docs, Pages and LibreOffice show the cached links.
 

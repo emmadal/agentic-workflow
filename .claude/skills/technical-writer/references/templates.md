@@ -37,7 +37,7 @@ Test: a newcomer goes from clone to a working result in under 15 minutes on a cl
 
 ## How-to guide
 
-```markdown
+````markdown
 # <Verb> <object> (for example "Rotate an API key")
 <One line: what this achieves and when you need it.>
 
@@ -59,7 +59,7 @@ Test: a newcomer goes from clone to a working result in under 15 minutes on a cl
 
 ## Related
 <Links to reference and explanation pages.>
-```
+````
 
 ## Tutorial
 

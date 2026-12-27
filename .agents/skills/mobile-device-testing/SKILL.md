@@ -29,8 +29,5 @@ Maestro by default (YAML, any framework; `references/maestro-example.yaml`). Det
 ## Cover
 Fresh install and upgrade; permission allow, deny, revoke; airplane mode and bad network; background and kill-restore; rotation; dark mode; large font and screen reader; low storage; deep links and push taps; small screens; RTL; oldest and newest supported OS.
 
-## Fix
-Simulator stuck: `xcrun simctl shutdown all`, `erase`. `adb offline`: `adb kill-server`. Slow emulator: use arm64 images on Apple silicon. Flaky E2E: replace sleeps, reset state, record video.
-
 ## Verify
-Save screenshots, logs and result files in `artifacts/`; state what was and was not run. More detail: `references/guide.md`.
+Save screenshots, logs and result files in `artifacts/`; state what was and was not run. Troubleshooting and detail: `references/guide.md`.

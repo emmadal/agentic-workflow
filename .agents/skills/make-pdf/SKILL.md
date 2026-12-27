@@ -1,6 +1,6 @@
 ---
 name: make-pdf
-description: "Use when asked to make, export or print a PDF from Markdown or notes: report, spec, memo, proposal, handout. Cover, clickable TOC, page numbers, running header, DRAFT watermark."
+description: "Use when asked to make, export or print a PDF from Markdown or notes: report, spec, memo, proposal, handout. Cover, clickable TOC, page numbers, DRAFT watermark."
 ---
 # make-pdf
 
@@ -18,12 +18,13 @@ Markdown in, finished PDF out: 1in margins, real page breaks, "N of M" page numb
 5. Report the path, page count and any warnings (blocked or missing images).
 
 ## Markdown features
-Front matter `title`, `subtitle`, `author`, `date`. Tables, task lists, code blocks, quotes, footnote-free links, `<!-- pagebreak -->`. Images: `![Chart](chart.png){width=60%}` or `{width=full}`; local files inline. Each H1 starts a new page (`--no-chapter-breaks` to stop). All flags: `python3 scripts/make_pdf.py -h`.
+Front matter, tables, images, page and chapter breaks: `references/guide.md`. Flags: `python3 scripts/make_pdf.py -h`.
 
 ## Safety
 - Offline by default: remote images become a visible placeholder and the browser runs behind a dead proxy; `--allow-network` fetches them.
 - Images outside the Markdown's folder are refused. Raw HTML is printed as text, `javascript:` links become plain text.
 - `--strict` turns every missing or blocked image into a failure (CI).
+- Never `--allow-network` or `--no-sandbox` for untrusted Markdown.
 
 ## More
 Exit codes, browser lookup, containers, fonts, layout recipes: `references/guide.md`. Word output: `make-docx`.

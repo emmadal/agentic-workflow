@@ -453,7 +453,8 @@
    "Write a SwiftUI view with an Observable view model and async await",
    "Fix this Swift concurrency Sendable warning in my iOS app",
    "Store the token in Keychain and add XCTest tests for iOS",
-   "Adopt Swift 6.2 default MainActor isolation and mark heavy work @concurrent"
+   "Adopt Swift 6.2 default MainActor isolation and mark heavy work @concurrent",
+   "Write XCTest cases for my view model"
   ],
   "negative": [
    {
@@ -482,7 +483,8 @@
    "Build a Jetpack Compose screen with state hoisting and Material 3",
    "Fix excessive recomposition in this LazyColumn",
    "Write Compose UI tests with semantics",
-   "Migrate this Compose app to Navigation 3 with an adaptive list-detail layout"
+   "Migrate this Compose app to Navigation 3 with an adaptive list-detail layout",
+   "Support window size classes on foldables"
   ],
   "negative": [
    {
@@ -615,7 +617,8 @@
   "positive": [
    "Turn these meeting notes into minutes with action items and owners",
    "Draft a polite reply to this email asking for a deadline extension",
-   "Plan my week with time blocks around these meetings and tasks"
+   "Plan my week with time blocks around these meetings and tasks",
+   "Help me with administrative tasks this week"
   ],
   "negative": [
    {
@@ -657,7 +660,8 @@
   "positive": [
    "Build a Flutter screen with a ChangeNotifier view model and go_router",
    "Fix setState called after dispose in this Flutter widget",
-   "Write widget and golden tests for my Dart Flutter app"
+   "Write widget and golden tests for my Dart Flutter app",
+   "Set up a platform channel between Dart and Swift"
   ],
   "negative": [
    {
@@ -742,7 +746,8 @@
    "Write a weekly status report for the payments project with RAG status and top risks",
    "When will we finish the remaining 40 backlog items? Forecast the delivery date from our weekly throughput",
    "Set up a project charter and a RAID log for the data platform program",
-   "A stakeholder wants to add a feature mid-project, prepare a change request showing the scope trade-off"
+   "A stakeholder wants to add a feature mid-project, prepare a change request showing the scope trade-off",
+   "Our launch is slipping, what should I tell the sponsor?"
   ],
   "negative": [
    {
@@ -756,6 +761,10 @@
    {
     "prompt": "Take minutes and action items from this meeting transcript",
     "owner": "secretary"
+   },
+   {
+    "prompt": "Prepare the production launch with a staged rollout and rollback plan",
+    "owner": "release"
    }
   ]
  },
@@ -775,16 +784,21 @@
    {
     "prompt": "Record why we chose Postgres over DynamoDB as an architecture decision",
     "owner": "adr"
+   },
+   {
+    "prompt": "Write an email to the team about the offsite",
+    "owner": "secretary"
    }
   ]
  },
  {
-  "skill": "technical-writing",
+  "skill": "technical-writer",
   "positive": [
    "Rewrite our README so a new contributor can get started in fifteen minutes",
    "Write a how-to guide and a runbook for rotating the database credentials",
    "Restructure our docs site with Diataxis into tutorials, how-to guides, reference and explanation",
-   "Write the release notes and the changelog entry for version 2.0"
+   "Write the release notes and the changelog entry for version 2.0",
+   "Write API documentation for our SDK"
   ],
   "negative": [
    {
@@ -794,6 +808,22 @@
    {
     "prompt": "Draft a reply to this customer email",
     "owner": "secretary"
+   },
+   {
+    "prompt": "Write a design doc for the search service",
+    "owner": "tech-lead"
+   },
+   {
+    "prompt": "Write unit tests for the date parser",
+    "owner": "test-driven-development"
+   },
+   {
+    "prompt": "Write a function that parses ISO dates",
+    "owner": "incremental-implementation"
+   },
+   {
+    "prompt": "Write a release checklist for the production launch",
+    "owner": "release"
    }
   ]
  }
