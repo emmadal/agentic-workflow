@@ -21,7 +21,7 @@ Read `next` in `package.json` (16.x: Turbopack default bundler, Node 20.9+, Reac
 Production build clean, typecheck and lint green, unit + E2E for critical journeys, dynamic routes and error/loading states exercised.
 
 ## Pitfalls
-Fetching in `useEffect` instead of a Server Component; `"use client"` at the top of the tree; assuming fetch caching semantics without checking the active caching model; heavy sync work in `proxy.ts`; mutations without tag revalidation; stale cached pages after upgrading Next without re-reading the docs.
+Assuming fetch caching semantics without checking the active caching model; heavy sync work in `proxy.ts`; mutations without tag revalidation.
 
 ## Verify
 Production build runs on the actual target (Vercel or self-hosted), streaming and revalidation behave under real data, Core Web Vitals budgets met. Depth: `references/guide.md`, `data-and-caching.md`, `rendering.md`, `deployment.md`.

@@ -38,6 +38,10 @@ pdftoppm -r 50 -png out.pdf page                       # look at page-1.png, a t
 ```
 Look for: cover alone on page 1, no orphaned headings at page bottoms, tables not cut mid-row, images inside margins, page numbers on body pages.
 
+## Exit codes
+
+0 done · 2 bad arguments or missing input · 3 render or asset error · 4 no browser found: install Chrome or Chromium, set `CHROME_PATH`, or use `--to html` for one self-contained HTML file.
+
 ## Environment notes
 - Browser lookup order: `--chrome`, `CHROME_PATH`, standard macOS and Windows install paths, then `google-chrome`, `chromium`, `chromium-browser`, `microsoft-edge`, `msedge`, `brave-browser` on `PATH`.
 - Containers often need `MAKE_PDF_CHROME_FLAGS=--no-sandbox` (root user is detected automatically). Use it only for Markdown you trust.

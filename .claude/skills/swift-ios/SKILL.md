@@ -23,7 +23,7 @@ Follows Apple's Swift API Design Guidelines, the Swift 6 concurrency model and H
 - Instruments on a real device: Time Profiler, Allocations, Hangs, SwiftUI.
 
 ## Pitfalls
-Blocking the main actor with sync I/O; unstructured `Task {}` outliving the screen; silencing Sendable errors with `@unchecked`; heavy work in `body`; missing dSYMs; testing push or camera on a simulator.
+Blocking the main actor with sync I/O; unstructured `Task {}` outliving the screen; missing dSYMs; testing push or camera on a simulator.
 
 ## Verify
 Zero warnings in Swift 6 mode, tests green, VoiceOver and largest Dynamic Type checked, run on a simulator plus a real device for hardware, push and performance. Depth on concurrency migration, SwiftData, architecture and release: `references/guide.md`.

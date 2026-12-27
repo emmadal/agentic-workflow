@@ -25,7 +25,7 @@ Follows the androidx Compose API guidelines and the Now in Android architecture.
 - Lint with Android lint and compose-rules. `./gradlew testDebugUnitTest connectedDebugAndroidTest`.
 
 ## Pitfalls
-State read high in the tree; unstable lambdas or `List` params; side effects in composition; hard-coded colors and dp text; judging jank in debug builds.
+State read high in the tree; unstable lambdas; judging jank in debug builds.
 
 ## Verify
 Previews for every state, screenshot tests current, recomposition counts checked in Layout Inspector, scrolling and startup measured in a release build with a baseline profile, TalkBack and 200% font verified, UI tests green on an emulator. Depth: `references/guide.md`.

@@ -25,7 +25,7 @@ Follows the Flutter team's app architecture guide and Effective Dart. First read
 - Gate: `flutter analyze && dart format --set-exit-if-changed . && flutter test`.
 
 ## Pitfalls
-`setState` after dispose; `BuildContext` across async gaps; `shrinkWrap: true` on long lists; `Opacity` or clips inside animations; judging performance in debug mode.
+`setState` after dispose; `shrinkWrap: true` on long lists; `Opacity` or clips inside animations; judging performance in debug mode.
 
 ## Verify
 Analyzer and tests green; frame times checked in `--profile` mode on a real device with DevTools; run on an iOS simulator and an Android emulator. Code examples, folder layout, flavors, Pigeon and release steps: `references/guide.md`.

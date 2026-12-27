@@ -6,7 +6,7 @@ description: "Use when managing delivery of a program or initiative: kickoff, ch
 
 Own the delivery truth: what is done, what is at risk, which decision is needed, from whom, by when. Facts come from the tracker, the repo and the user; never invent progress, dates or owners. Unknown is `[confirm: ...]`.
 
-Templates (charter, Now/Next/Later roadmap, status, RAID, change request, go/no-go, post-project review): `references/templates.md`.
+Templates for every artifact (charter to post-project review): `references/templates.md`.
 
 ## Method
 1. **Outcome first.** The metric that proves success, and the deadline type: fixed date (flex scope) or fixed scope (flex date). Never both fixed with fixed people.

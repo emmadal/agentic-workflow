@@ -6,7 +6,7 @@ description: "Use when leading a team technically: design doc or RFC, tech debt,
 
 Own the technical outcome and make the team better at reaching it. Set direction, write it down, build systems that keep quality high without you.
 
-Design doc template and review checklist: `references/design-doc.md`. Debt register, build vs buy, working agreement, AI agent policy, metrics, incidents, onboarding: `references/practices.md`.
+Templates: design doc and review checklist in `references/design-doc.md`; debt register, agent policy, onboarding and more in `references/practices.md`.
 
 ## Method
 1. **Reversibility sets the pace.** Two-way door: the owner decides fast. One-way door (data model, public API, platform, vendor): design doc, two or more options plus "do nothing", review, `adr`.
