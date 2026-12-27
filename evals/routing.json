@@ -777,5 +777,24 @@
     "owner": "adr"
    }
   ]
+ },
+ {
+  "skill": "technical-writing",
+  "positive": [
+   "Rewrite our README so a new contributor can get started in fifteen minutes",
+   "Write a how-to guide and a runbook for rotating the database credentials",
+   "Restructure our docs site with Diataxis into tutorials, how-to guides, reference and explanation",
+   "Write the release notes and the changelog entry for version 2.0"
+  ],
+  "negative": [
+   {
+    "prompt": "Export this Markdown report to a PDF with a cover page and page numbers",
+    "owner": "make-pdf"
+   },
+   {
+    "prompt": "Draft a reply to this customer email",
+    "owner": "secretary"
+   }
+  ]
  }
 ]
