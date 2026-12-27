@@ -532,5 +532,27 @@ def test_forecast_tolerates_slow_trials_below_the_95_line(monkeypatch, capsys):
     assert periods == sorted(periods) and periods[-1] <= 60
     assert forecast.main(args + ["--remaining", "14"]) == 2
     assert "95% line is past 60 periods" in capsys.readouterr().err
-    # Exactly at the edge: 50 of 1000 trials may pass the cap, the 51st refuses.
     assert forecast.nearest_rank(95, 1000) == 950 and forecast.nearest_rank(95, 100) == 95
+
+
+class _ScriptedRng:
+    """Stands in for random.Random: returns draws in a fixed order and counts them."""
+
+    def __init__(self, draws):
+        self.draws, self.calls = iter(draws), 0
+
+    def choice(self, samples):
+        self.calls += 1
+        return next(self.draws)
+
+
+def test_forecast_refuses_on_the_first_slow_trial_past_the_allowance(monkeypatch):
+    monkeypatch.setattr(forecast, "MAX_PERIODS", 3)
+    slow, fast = [0] * 4, [1]  # a slow trial draws 4 empty periods and passes the cap
+    # 100 trials, 95% line at rank 95: up to 5 slow trials are allowed.
+    runs = forecast.periods_to_finish([0, 1], 1, 100, _ScriptedRng(slow * 5 + fast * 95))
+    assert runs.count(4) == 5 and forecast.percentile(runs, 95) == 1
+    rng = _ScriptedRng(slow * 6 + fast * 94)
+    with pytest.raises(ValueError, match="95% line is past 3 periods"):
+        forecast.periods_to_finish([0, 1], 1, 100, rng)
+    assert rng.calls == 24  # stopped at the sixth slow trial, no further draws
