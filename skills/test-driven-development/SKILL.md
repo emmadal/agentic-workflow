@@ -13,6 +13,7 @@ description: "Use when implementing logic, fixing a bug or changing behavior: re
 5. Find the repo's real test command (`AGENTS.md`, CI config). Do not assume `npm test`.
 6. Test behavior through the public interface. Name tests by behavior. Inject clocks, randomness and network; no sleeps.
 7. Prefer real implementations over fakes, fakes over stubs, stubs over mocks. Mock only at slow or nondeterministic boundaries. Review every snapshot; never bulk-update them.
+8. With a coding agent: you write or approve the failing test first; the agent changes code, never the test, to pass it.
 
 ## Pitfalls
 | Excuse | Reality |

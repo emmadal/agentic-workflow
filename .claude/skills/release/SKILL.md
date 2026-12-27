@@ -12,7 +12,7 @@ description: "Use when preparing to deploy or launch to production or the app st
 6. **Watch** error rate, latency, crash-free users, key business metric. Stop and roll back on a threshold you set beforehand.
 7. **Stores**: privacy manifest and data safety form current, permission strings, screenshots, release notes, review-ready test account.
 8. **Communicate**: release note, support brief, status page if user-facing.
-9. **After**: confirm metrics for 24-48 h, remove temporary flags, record lessons and follow-ups.
+9. **After**: confirm metrics for 24-48 h, remove temporary flags (each has an owner and expiry), record lessons and follow-ups.
 
 ## Red flags
 No rollback plan · deploy on Friday evening with no on-call · changing schema and code in one irreversible step · "we'll add monitoring later".

@@ -19,6 +19,7 @@ Goal: answer "what broke, for whom, since when, why" without a redeploy. One ins
 - `http.route`, not raw paths; never `user_id` in metric labels.
 - Head sampling `parentbased_traceidratio`; Collector tail sampling keeps errors and slow traces 100%. Flush at SIGTERM.
 - No secrets, tokens or bodies; redact `url.full` credentials.
+- AI calls: GenAI semconv (`gen_ai.*` model, token usage); prompt capture off by default.
 - Collector: `memory_limiter` + `batch`, `resourcedetection`, `redaction`/OTTL `filter`.
 
 ## Legacy banned

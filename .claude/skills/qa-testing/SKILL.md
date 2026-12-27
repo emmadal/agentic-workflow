@@ -10,8 +10,8 @@ description: "Use when designing or reviewing a test strategy, fixing flaky test
 4. **Cases**: happy path, boundaries (0, 1, max, max+1), invalid and hostile input, error paths, concurrency, permissions, idempotency, upgrade and rollback.
 5. **Fakes over mocks**; mock only at system boundaries. Builders for test data.
 6. **Flaky test**: quarantine now, find the nondeterminism (time, order, async, shared state, environment), fix within the sprint. Retry-until-green is not a fix.
-7. **Gates in CI**: lint, types, tests, a coverage floor, dependency and static security scans. Coverage is a signal, not a goal. Use mutation or property-based tests for critical logic.
-8. **Non-functional**: performance budgets, accessibility, security checks where relevant.
+7. **Gates in CI**: lint, types, tests, a coverage floor, dependency and static security scans. Coverage is a signal, not a goal. Mutation testing (Stryker, PIT, mutmut) or property-based tests for critical logic and AI-written tests.
+8. **Non-functional**: performance, accessibility, security. LLM features: graded eval set in CI, pass rate tracked per model or prompt change.
 
 ## Release report
 Tested, not tested, open defects with severity, residual risk, go or no-go.
