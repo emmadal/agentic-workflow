@@ -1,9 +1,9 @@
 {
   "name": "agentic-workflow",
   "displayName": "Agentic Workflow",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "summary": "Spec-driven workflow skills and role agents for AI coding tools.",
-  "highlights": "spec to release, web (React, Angular, Vue, Svelte, Solid), mobile (Swift, Compose, KMP, Flutter, React Native), live QA, PDF and Word output",
+  "highlights": "spec to release, project and tech leadership, technical writing, web (React, Angular, Vue, Svelte, Solid), mobile (Swift, Compose, KMP, Flutter, React Native), live QA, PDF and Word output",
   "author": { "name": "Emmanuel Dalougou" },
   "homepage": "https://github.com/emmadal/agentic-workflow",
   "repository": "https://github.com/emmadal/agentic-workflow",
