@@ -9,8 +9,8 @@ Compared against [`addyosmani/agent-skills`](https://github.com/addyosmani/agent
 | Always-loaded tokens per skill | 59 | 152 |
 | Tokens to load one average skill | 449 | 3314 |
 | Tokens to load the largest skill | 733 (swift-ios) | 5307 (constraint-driven-development) |
-| All skill bodies | 24288 | 82873 |
-| On-demand references (not loaded by default) | 48844 | 16222 |
+| All skill bodies | 24278 | 82873 |
+| On-demand references (not loaded by default) | 48865 | 16222 |
 
 Reproduce:
 

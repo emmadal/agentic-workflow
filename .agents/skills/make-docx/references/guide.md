@@ -36,6 +36,10 @@ With python-docx available: `python -c "import docx; d=docx.Document('out.docx')
 ## When to use pandoc instead
 If `pandoc` is installed and the user needs footnotes, citations, math or a corporate template: `pandoc doc.md -o out.docx --reference-doc=template.docx --toc`. The built-in script stays the default because it needs nothing but Python.
 
+## Exit codes
+
+0 done · 2 bad arguments or missing input · 3 render or asset error.
+
 ## Limits
 - Images: local PNG, JPEG and GIF only. Convert SVG and WebP to PNG (`sips -s format png in.svg --out out.png` on macOS, `rsvg-convert` or Inkscape elsewhere).
 - No syntax highlighting, footnotes, math, or merged table cells.

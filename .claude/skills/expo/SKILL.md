@@ -22,7 +22,7 @@ Target the latest stable SDK (`npm view expo version`; `next`, `beta`, `canary` 
 - Maestro against a dev or preview build on simulator, emulator, device. `eas build --profile preview` for shareable builds.
 
 ## Pitfalls
-Mixed package versions; editing generated native folders; OTA update depending on new native code; Expo Go for native-module features; flexbox styles inside `Host`.
+Mixed package versions; OTA update depending on new native code; flexbox styles inside `Host`.
 
 ## Verify
 `expo-doctor` clean, typecheck and tests green, preview build on simulator and emulator, push or hardware verified on a real device, correct channel and runtime version. Depth: `references/guide.md`, `expo-ui.md`, `observe.md`, `eas.md`, `router.md`, `sdk-modules.md`.

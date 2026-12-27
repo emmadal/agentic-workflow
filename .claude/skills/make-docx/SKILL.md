@@ -24,8 +24,5 @@ Front matter `title`, `subtitle`, `author`, `date`. Tables with alignment, task 
 ## Safety
 Images outside the Markdown's folder and remote images are not embedded (placeholder plus warning; `--strict` fails instead). Raw HTML is kept as text. Only http, https and mailto links become hyperlinks.
 
-## Exit codes
-0 done · 2 bad arguments or missing input · 3 render or asset error.
-
 ## Limits
-Layout is Word's, not print-perfect: for a fixed-layout deliverable use `make-pdf`. No syntax highlighting, footnotes or math. Style reference, edits after generation and pandoc fallback: `references/guide.md`.
+Layout is Word's, not print-perfect: for a fixed-layout deliverable use `make-pdf`. No syntax highlighting, footnotes or math. Exit codes, style reference, edits after generation and pandoc fallback: `references/guide.md`.

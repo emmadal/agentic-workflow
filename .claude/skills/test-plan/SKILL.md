@@ -15,5 +15,8 @@ Write `docs/specs/<slug>.test-plan.md`:
 6. **Exit criteria**: exactly what must pass to release.
 7. **Rollback check**: how to prove rollback works.
 
+## Red flags
+Happy-path-only cases · exit criteria without numbers · devices picked by convenience, not usage data.
+
 ## Verify
 Every acceptance criterion and top risk appears in the matrix; exit criteria are checkable.

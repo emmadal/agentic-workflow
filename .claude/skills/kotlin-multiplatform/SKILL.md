@@ -22,7 +22,7 @@ Follows JetBrains' KMP documentation and recommended project structure. First re
 - CI needs macOS for iOS targets; cache Gradle and `~/.konan`.
 
 ## Pitfalls
-Missing `@Throws`; Kotlin generics, sealed classes or default arguments leaking awkwardly into Swift; platform drift in locale, time zones, number formatting; iOS framework size and link time; unpinned versions.
+Kotlin generics, sealed classes or default arguments leaking awkwardly into Swift; platform drift in locale, time zones, number formatting; iOS framework size and link time; unpinned versions.
 
 ## Verify
 Shared tests pass on JVM and iOS simulator, both apps build and run on a simulator and an emulator, Swift call sites read idiomatically, framework size checked. Depth: `references/guide.md`.
