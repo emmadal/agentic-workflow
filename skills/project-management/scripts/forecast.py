@@ -7,7 +7,8 @@ Usage:
   python3 forecast.py --throughput-file done_per_week.txt --remaining 40 --start 2027-01-04 --json
 
 Each throughput sample is the number of items finished in one period (default: one week).
-Every trial replays randomly drawn past periods until the work is done (or the periods run out).
+Every trial replays randomly drawn past periods until the work is done; the script refuses
+when the 95% line would pass MAX_PERIODS.
 Answers are ranges with a confidence level, never a single date.
 
 stdout: the forecast (text or JSON). stderr: warnings.
@@ -29,6 +30,7 @@ LEVELS = (50, 70, 85, 95)
 MIN_SAMPLES = 5
 GOOD_SAMPLES = 10
 MAX_PERIODS = 10_000
+MAX_TRIALS = 100_000
 
 
 def parse_samples(text: str) -> list[int]:
@@ -77,7 +79,7 @@ def periods_to_finish(
             done += rng.choice(samples)
             periods += 1
             if periods > MAX_PERIODS:
-                raise ValueError(f"a trial did not finish within {MAX_PERIODS} periods")
+                break  # recorded as MAX_PERIODS + 1; when() refuses if the 95% line gets here
         results.append(periods)
     return sorted(results)
 
@@ -98,6 +100,8 @@ def end_of_period(start: date, n: int, period_days: int) -> str:
 
 def when(samples, remaining, trials, rng, start, period_days):
     runs = periods_to_finish(samples, remaining, trials, rng)
+    if percentile(runs, max(LEVELS)) > MAX_PERIODS:
+        raise ValueError(f"the {max(LEVELS)}% line is past {MAX_PERIODS} periods")
     rows = []
     for level in LEVELS:
         n = percentile(runs, level)
@@ -142,14 +146,25 @@ def build_parser() -> argparse.ArgumentParser:
     src = p.add_mutually_exclusive_group(required=True)
     src.add_argument("--throughput", help="comma-separated items finished per period, oldest first")
     src.add_argument(
-        "--throughput-file", type=Path, help="file with one number per line ('-' for stdin)"
+        "--throughput-file",
+        type=Path,
+        help="file of numbers split by newlines, commas, tabs or semicolons ('-' for stdin)",
     )
     q = p.add_mutually_exclusive_group(required=True)
     q.add_argument("--remaining", type=int, help="items left to finish (asks: when?)")
-    q.add_argument("--periods", type=int, help="periods available (asks: how many items?)")
+    q.add_argument(
+        "--periods",
+        type=int,
+        help=f"periods available, up to {MAX_PERIODS} (asks: how many items?)",
+    )
     p.add_argument("--start", type=date.fromisoformat, help="first period start date, YYYY-MM-DD")
     p.add_argument("--period-days", type=int, default=7, help="days per period (default 7)")
-    p.add_argument("--trials", type=int, default=10_000, help="Monte Carlo trials (default 10000)")
+    p.add_argument(
+        "--trials",
+        type=int,
+        default=10_000,
+        help=f"Monte Carlo trials, 100 to {MAX_TRIALS} (default 10000)",
+    )
     p.add_argument("--seed", type=int, help="random seed for a reproducible run")
     p.add_argument("--json", action="store_true", help="print JSON instead of text")
     return p
@@ -168,10 +183,12 @@ def main(argv: list[str] | None = None) -> int:
         warnings = check_samples(samples)
         if args.remaining is not None and args.remaining <= 0:
             raise ValueError("--remaining must be greater than zero")
-        if args.periods is not None and args.periods <= 0:
-            raise ValueError("--periods must be greater than zero")
-        if args.period_days <= 0 or args.trials < 100:
-            raise ValueError("--period-days must be positive and --trials at least 100")
+        if args.periods is not None and not 0 < args.periods <= MAX_PERIODS:
+            raise ValueError(f"--periods must be between 1 and {MAX_PERIODS}")
+        if args.period_days <= 0:
+            raise ValueError("--period-days must be positive")
+        if not 100 <= args.trials <= MAX_TRIALS:
+            raise ValueError(f"--trials must be between 100 and {MAX_TRIALS}")
         rng = random.Random(args.seed)  # nosec B311
         if args.remaining is not None:
             result = when(samples, args.remaining, args.trials, rng, args.start, args.period_days)

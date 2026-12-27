@@ -452,7 +452,8 @@ def test_forecast_two_values_bracket_the_answer(capsys):
     assert forecast.main(args) == 0
     result = json.loads(capsys.readouterr().out)
     periods = [row["periods"] for row in result["forecast"]]
-    assert periods == sorted(periods) and periods[0] >= 3 and periods[-1] <= 8
+    # P(done in 3) = 50%, P(in 4) = 68.75%, P(in 5) = 96.9%.
+    assert periods[1:] == [5, 5, 5] and periods[0] in (3, 4)
     assert forecast.main(args) == 0
     assert json.loads(capsys.readouterr().out) == result  # same seed, same answer
 
@@ -474,9 +475,10 @@ def test_forecast_how_many_reports_low_sample_warning(capsys):
 def test_forecast_reads_stdin_tabs_and_bom(monkeypatch, tmp_path, capsys):
     import io
 
-    monkeypatch.setattr(sys, "stdin", io.StringIO("2\n3\n4\n5\n6\n"))
+    monkeypatch.setattr(sys, "stdin", io.StringIO("\ufeff2\t3;4\n5,6\n"))
     assert forecast.main(["--throughput-file", "-", "--periods", "2", "--seed", "3"]) == 0
     assert "at least" in capsys.readouterr().out
+    assert forecast.parse_samples("\ufeff2\t3;4\n5,6") == [2, 3, 4, 5, 6]
     sheet = tmp_path / "export.tsv"
     sheet.write_bytes("\ufeff4\t6\t3;5\r\n7\n".encode("utf-8"))
     assert forecast.parse_samples(sheet.read_text(encoding="utf-8-sig")) == [4, 6, 3, 5, 7]
@@ -493,6 +495,9 @@ def test_forecast_refuses_impossible_or_bad_input(tmp_path, capsys):
         ["--throughput", "1,2,3,4,5", "--remaining", "0"],
         ["--throughput", "1,2,3,4,5", "--periods", "0"],
         ["--throughput", "1,2,3,4,5", "--remaining", "3", "--trials", "5"],
+        ["--throughput", "1,2,3,4,5", "--remaining", "3", "--trials", "100001"],
+        ["--throughput", "1,2,3,4,5", "--periods", "10001"],
+        ["--throughput", "1,2,3,4,5", "--periods", "2", "--period-days", "0"],
         ["--throughput-file", str(tmp_path / "missing.txt"), "--remaining", "3"],
         # Even the best week every time cannot finish within the period cap.
         ["--throughput", "1,1,1,1,1", "--remaining", "20000"],
@@ -513,4 +518,16 @@ def test_forecast_refuses_impossible_or_bad_input(tmp_path, capsys):
     for args in bad:
         assert forecast.main(args) == 2, args
     err = capsys.readouterr().err
-    assert "cannot finish 20000 items" in err and "did not finish" in err and "9999" in err
+    assert "cannot finish 20000 items" in err and "95% line is past" in err and "9999" in err
+    assert "--periods must be between" in err and "--trials must be between" in err
+
+
+def test_forecast_tolerates_slow_trials_below_the_95_line(monkeypatch, capsys):
+    # One success in 5 draws per period: 6 items take 30 periods on average.
+    monkeypatch.setattr(forecast, "MAX_PERIODS", 60)
+    args = ["--throughput", "0,0,0,0,1", "--trials", "1000", "--seed", "4", "--json"]
+    assert forecast.main(args + ["--remaining", "6"]) == 0
+    periods = [row["periods"] for row in json.loads(capsys.readouterr().out)["forecast"]]
+    assert periods == sorted(periods) and periods[-1] <= 60
+    assert forecast.main(args + ["--remaining", "14"]) == 2
+    assert "95% line is past 60 periods" in capsys.readouterr().err
