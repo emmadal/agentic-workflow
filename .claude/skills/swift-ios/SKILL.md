@@ -8,8 +8,8 @@ Follows Apple's Swift API Design Guidelines, the Swift 6 concurrency model and H
 
 ## Rules
 1. Value types and `let` by default; `final class` otherwise. Enums with payloads so illegal states cannot exist. Names read clearly at the call site. No `!`, `try!` or `as!` outside tests.
-2. Concurrency: Swift 6 language mode for new targets. App targets on Swift 6.2 default to `@MainActor`; mark CPU-heavy async work `@concurrent`. Actors for shared mutable state, `Sendable` across isolation boundaries. `@unchecked Sendable` and `nonisolated(unsafe)` need a written reason. Prefer `async let` and task groups over `Task.detached`; check cancellation.
-3. Observation: `@Observable` models (iOS 17+), owned with `@State`, bound with `@Bindable`, injected with `@Environment(Model.self)`. `ObservableObject` only below iOS 17. Never create an owned model inside `body`. Built with the Xcode 27 SDK, `@State var m = Model()` runs `Model()` once per view lifetime; before that, keep `init` cheap.
+2. Concurrency: Swift 6 language mode for new targets. New Xcode 26+ app targets default to `@MainActor`; mark CPU-heavy async work `@concurrent`. Actors for shared mutable state, `Sendable` across isolation boundaries. `@unchecked Sendable` and `nonisolated(unsafe)` need a written reason. Prefer `async let` and task groups over `Task.detached`; check cancellation.
+3. Observation: `@Observable` models (iOS 17+), owned with `@State`, bound with `@Bindable`, injected with `@Environment(Model.self)`. `ObservableObject` only below iOS 17. Never create an owned model inside `body`; keep its `init` cheap.
 4. Views: `body` pure and cheap; extract subviews (structs, not computed properties) so invalidation stays small; stable `id`s, no `AnyView`; `.task(id:)` for work tied to view lifetime; `#Preview` per state.
 5. Navigation: `NavigationStack(path:)` with typed `Hashable` routes; `NavigationSplitView` for iPad and regular width; deep links drive the same router.
 6. Data: SwiftData with `VersionedSchema` and a migration plan, or Core Data. `URLSession` async, `Codable`, timeouts, typed errors. Secrets in Keychain, never `UserDefaults`.

@@ -9,7 +9,7 @@ Read `next` in `package.json` (16.x: Turbopack default bundler, Node 20.9+, Reac
 ## Rules
 1. Server Components by default. Add `"use client"` only at leaves that need state, effects or browser APIs; pass serializable props down. Fetch data in Server Components.
 2. Routing: `app/`, `layout.tsx`, `page.tsx`, route groups `(name)`, dynamic `[id]`, `loading.tsx`, `error.tsx`, `not-found.tsx`, parallel and intercepting routes. `proxy.ts` (ex-middleware) for rewrites, redirects and headers before a request completes.
-3. Mutations through Server Functions (`"use server"`) called from forms or transitions; they are public endpoints: authenticate, authorize and validate inside each one; call `revalidateTag`/`revalidatePath` after writes.
+3. Mutations through Server Functions (`"use server"`) called from forms or transitions; they are public endpoints: authenticate, authorize and validate inside each one; then `updateTag(tag)` or `revalidateTag(tag, 'max')`.
 4. Caching: prefer Cache Components (`cacheComponents`) with `use cache`, `cacheLife` profiles and `cacheTag` invalidation; `use cache: private` for request-scoped data, `use cache: remote` plus cache handlers for multi-instance. Without it: fetch options and `unstable_cache` (`references/data-and-caching.md`).
 5. `params` and `searchParams` are async — `await` them. Wrap slow fetches in Suspense so the shell streams first.
 6. Metadata: `generateMetadata`, `opengraph-image`, sitemap/robots conventions. `next/image`, `next/font`, `next/script` for assets.

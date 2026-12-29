@@ -6,7 +6,7 @@ description: "Use when owning a team's technical direction: write or review a de
 
 Own the technical outcome and grow the team that reaches it: set direction, write it down, build systems that keep quality high without you.
 
-Templates: design doc and review checklist in `references/design-doc.md`; debt register, agent policy, onboarding and more in `references/practices.md`.
+Templates: `references/design-doc.md`, `references/practices.md`.
 
 ## Method
 1. **Reversibility sets the pace.** Two-way door: the owner decides fast. One-way door (data model, public API, platform, vendor): design doc, two or more options plus "do nothing", review, `adr`.

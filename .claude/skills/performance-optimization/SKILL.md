@@ -9,7 +9,7 @@ description: "Use when something is slow or has a budget (latency, slow query, i
 1. **Budget**: state the target and the percentile (p95 latency, cold start, LCP, frame time, memory, bundle KB).
 2. **Measure** on a realistic setup: production-like data, release build, low-end device for mobile.
 3. **Find the bottleneck** with a profiler or traces, not intuition: Chrome DevTools or Lighthouse, `EXPLAIN`, pprof or py-spy, Instruments, Android Profiler or Perfetto, Macrobenchmark.
-4. **Change one thing**. Re-measure. Keep it only if the number moved.
+4. **Change one thing**. Re-measure (5+ runs). Keep it only if it beats the noise.
 5. **Typical wins by layer**:
    - DB: index to the query, kill N+1, batch, paginate, cache with explicit invalidation.
    - Backend: concurrency, connection pools, streaming, avoid work on the request path.

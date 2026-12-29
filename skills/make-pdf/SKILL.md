@@ -4,7 +4,7 @@ description: "Use when asked to make, export or print a PDF from Markdown or not
 ---
 # make-pdf
 
-Markdown in, finished PDF out: 1in margins, real page breaks, "N of M" page numbers, running title header, curly quotes and em dashes, tagged PDF with bookmarks, text that copies cleanly. Script: `scripts/make_pdf.py` (Python 3.9+, no packages; prints through Chrome, Chromium, Edge or Brave in headless mode).
+Markdown in, finished PDF out: page breaks, "N of M" numbers, running header, tagged PDF with bookmarks, copyable text. Script: `scripts/make_pdf.py` (Python 3.9+, no packages; prints through Chrome, Chromium, Edge or Brave in headless mode).
 
 ## Steps
 1. Find or write the Markdown. When the user gives notes, structure them first: one H1 title, H2 sections, short paragraphs, tables for comparisons. Show the outline if the content is long.

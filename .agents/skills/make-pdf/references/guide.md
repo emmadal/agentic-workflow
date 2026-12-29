@@ -3,6 +3,7 @@
 Loaded on demand from SKILL.md.
 
 ## How it works
+Defaults: 1in margins, curly quotes and em dashes, Letter size.
 1. `mdlite.py` parses Markdown into blocks (no dependencies, raw HTML kept as text).
 2. `make_pdf.py` renders one self-contained HTML page: print CSS, inlined images (data URIs), heading ids, optional cover, TOC and watermark.
 3. Headless Chrome, Chromium, Edge or Brave prints it with `--print-to-pdf`, a throwaway profile, `--no-pdf-header-footer` and `--generate-pdf-document-outline` (PDF bookmarks). Page numbers and the running header come from CSS `@page` margin boxes (Chrome 131+).

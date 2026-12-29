@@ -1,6 +1,6 @@
 ---
 name: test-driven-development
-description: "Use when implementing logic, fixing a bug or changing behavior: red-green-refactor, failing unit test first, minimal code to pass, refactor. Bug fixes start with a reproduction test."
+description: "Use when implementing logic, fixing a bug or changing behavior: red-green-refactor, failing unit test first, minimal code to pass. Bug fixes start with a reproduction test."
 ---
 # Test-driven development
 
@@ -21,7 +21,7 @@ description: "Use when implementing logic, fixing a bug or changing behavior: re
 | "Too simple to test" | Simple code grows. The test documents intent. |
 | "I'll add tests after" | After-the-fact tests mirror the code, not the requirement. |
 | "I tested it manually" | Manual checks do not persist. |
-| "Rerun to be sure" | Repeating an unchanged run adds nothing. Rerun after edits. |
+| "Rerun to be sure" | An unchanged rerun adds nothing, except a flakiness check (`qa-testing`). |
 
 Skipping, weakening or deleting a test to get green is never a fix.
 

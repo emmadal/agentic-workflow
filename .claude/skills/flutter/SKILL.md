@@ -28,4 +28,4 @@ Follows the Flutter team's app architecture guide and Effective Dart. First read
 `setState` after dispose; `shrinkWrap: true` on long lists; `Opacity` or clips inside animations; judging performance in debug mode.
 
 ## Verify
-Analyzer and tests green; frame times checked in `--profile` mode on a real device with DevTools; run on an iOS simulator and an Android emulator. Code examples, folder layout, flavors, Pigeon and release steps: `references/guide.md`.
+Analyzer and tests green; frame times checked in `--profile` mode on a real device with DevTools; run on an iOS simulator and an Android emulator. Depth: `references/guide.md`.

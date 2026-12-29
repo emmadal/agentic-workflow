@@ -15,13 +15,13 @@ Follows the androidx Compose API guidelines and the Now in Android architecture.
 6. Lazy lists: stable `key` and `contentType`. Never nest same-direction scrollables.
 7. Effects: `LaunchedEffect(key)` for suspend work, `DisposableEffect` for cleanup, `rememberCoroutineScope` for event launches, `rememberUpdatedState` for latest lambdas.
 8. Navigation: Navigation 3 (`NavDisplay`, a back stack you own) for new apps; Navigation 2.8+ `@Serializable` routes otherwise. Pass ids, not objects. Support predictive back.
-9. Adaptive and edge-to-edge: window size classes, `NavigationSuiteScaffold`, `ListDetailPaneScaffold`; `enableEdgeToEdge()` and insets (enforced from `targetSdk` 35).
+9. Adaptive and edge-to-edge: window size classes, `NavigationSuiteScaffold`, `ListDetailPaneScaffold`; `enableEdgeToEdge()` and insets (no opt-out at `targetSdk` 36).
 10. Material 3 tokens only (`MaterialTheme` color, type, shape), dark and dynamic color.
 11. Accessibility: `contentDescription`, `semantics { role; stateDescription }`, `mergeDescendants`, 48dp targets, font scale 200%, TalkBack order.
 
 ## Test
 - `createComposeRule()`; find by semantics (`onNodeWithText`, `onNodeWithContentDescription`), `testTag` as fallback; `mainClock.autoAdvance = false` for animations. Robolectric for fast JVM UI tests.
-- Screenshot tests: Compose Preview Screenshot Testing, Roborazzi or Paparazzi, from multipreviews (`@PreviewLightDark`, `@PreviewFontScale`, `@PreviewScreenSizes`).
+- Screenshot tests: Compose Preview Screenshot Testing, Roborazzi or Paparazzi, from multipreviews.
 - Lint with Android lint and compose-rules. `./gradlew testDebugUnitTest connectedDebugAndroidTest`. Non-UI code: `kotlin-android`; devices: `mobile-device-testing`.
 
 ## Pitfalls

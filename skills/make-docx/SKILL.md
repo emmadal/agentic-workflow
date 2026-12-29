@@ -4,7 +4,7 @@ description: "Use when asked for a Word document or .docx from Markdown or notes
 ---
 # make-docx
 
-Markdown in, native Word document out, ready for people to edit: styles they can change (Title, Heading 1-6, List Paragraph, Quote, Code Block), real numbered and bulleted lists, tables with repeating header rows, embedded images, internal links to headings, a TOC field, "Page N of M" footer. Script: `scripts/make_docx.py` (Python 3.9+, standard library only, no Word needed).
+Markdown in, editable Word document out: real styles, lists, tables, images, TOC field, "Page N of M" footer (`references/guide.md`). Script: `scripts/make_docx.py` (Python 3.9+, standard library only, no Word needed).
 
 ## Steps
 1. Find or write the Markdown. For notes, structure first: one H1 title, H2 sections, tables for comparisons, numbered lists for steps.

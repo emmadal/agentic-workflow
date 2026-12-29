@@ -23,9 +23,9 @@ Goal: answer "what broke, for whom, since when, why" without a redeploy. One ins
 - Collector: `memory_limiter` + `batch`, `resourcedetection`, `redaction`/OTTL `filter`.
 
 ## Legacy banned
-StatsD, Jaeger UDP, Zipkin, vendor SDKs, Promtail → OTLP + Collector. `deployment.environment`, `db.statement`, `http.method`, `net.*` → stable semconv names.
+StatsD, Jaeger UDP, Zipkin, vendor SDKs, Promtail → OTLP + Collector. Old semconv names: `references/semantic-conventions.md`.
 
 ## Verify
 Break a dependency in staging: panels move, the error log carries the `trace_id`, the sampled trace shows the failing hop, the burn-rate alert fires with runbook.
 
-Depth: `references/guide.md`, `backends.md`, `semantic-conventions.md`, `slo-and-alerts.md`.
+Rollout: `release`; latency: `performance-optimization`. Depth: `references/guide.md`, `backends.md`, `semantic-conventions.md`, `slo-and-alerts.md`.

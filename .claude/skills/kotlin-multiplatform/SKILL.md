@@ -8,7 +8,7 @@ Follows JetBrains' KMP documentation and recommended project structure. First re
 
 ## Rules
 1. Share logic first: domain, repositories, networking, persistence, validation. Share UI with Compose Multiplatform when the team accepts one toolkit; JetBrains recommends it to keep interop small. Platform UX, permissions and hardware stay native.
-2. Structure: shared code in KMP library modules using the `com.android.kotlin.multiplatform.library` plugin (`android {}` block, `androidLibrary {}` in older AGP); app entry points in their own modules (`androidApp`, `desktopApp`) plus the `iosApp` Xcode project. Use the default hierarchy template (`iosMain`, `appleMain`); do not hand-write `dependsOn` trees.
+2. Structure: KMP library modules with the `com.android.kotlin.multiplatform.library` plugin; entry points in `androidApp`, `desktopApp` and the `iosApp` Xcode project. Use the default hierarchy template (`iosMain`, `appleMain`); do not hand-write `dependsOn` trees.
 3. Platform APIs: multiplatform library first, then interface + DI, then `expect fun`. `expect class` is Beta; avoid it in new code.
 4. Libraries: Ktor client, kotlinx.serialization, coroutines, kotlinx-datetime, Room KMP or SQLDelight, DataStore, androidx ViewModel and Navigation for Compose Multiplatform, Koin. Resources through Compose Multiplatform `Res`.
 5. `commonMain` has no platform imports. Libraries use explicit API mode and the binary compatibility validator.
@@ -20,7 +20,7 @@ Follows JetBrains' KMP documentation and recommended project structure. First re
 ## Test
 - `commonTest`: `kotlin.test`, `runTest`, Turbine, fakes for platform interfaces. Compose Multiplatform UI: `runComposeUiTest {}`.
 - Every target: `./gradlew :shared:allTests` (JVM, Android host, `iosSimulatorArm64Test`). App UI tests per platform.
-- CI needs macOS for iOS targets; cache Gradle and `~/.konan`.
+- CI needs macOS for iOS targets; cache Gradle and `~/.konan`. Swift: `swift-ios`; devices: `mobile-device-testing`.
 
 ## Pitfalls
 Kotlin generics, sealed classes or default arguments leaking awkwardly into Swift; platform drift in locale, time zones, number formatting; iOS framework size and link time; unpinned versions.

@@ -32,6 +32,7 @@ Completion rate, one pattern, one adjustment. Five lines max. Trend over the las
 - No guilt, no flattery. Short, specific, honest.
 - Health, legal or financial stakes: say you are not a professional, keep to planning.
 - Never store secrets in the ledger.
+- Team delivery: `project-management`; day plans: `secretary`.
 
 ## Verify
 Every active item has a date and a proof; the user knows the next check-in date.
