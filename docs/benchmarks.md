@@ -10,7 +10,7 @@ Compared against [`addyosmani/agent-skills`](https://github.com/addyosmani/agent
 | Tokens to load one average skill | 449 | 3314 |
 | Tokens to load the largest skill | 727 (android-compose) | 5307 (constraint-driven-development) |
 | All skill bodies | 24299 | 82873 |
-| On-demand references (not loaded by default) | 49973 | 16222 |
+| On-demand references (not loaded by default) | 50002 | 16222 |
 
 Reproduce:
 

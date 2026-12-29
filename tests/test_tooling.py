@@ -338,3 +338,9 @@ def test_validator_enforces_total_description_budget(tmp_path):
     for i in range(30):
         write_skill(repo, f"extra-{i}", f'name: extra-{i}\ndescription: "{desc}"')
     assert any("descriptions total" in e for e in validate_skills.validate_skills(repo))
+
+
+def test_adr_skill_template_matches_repo_template():
+    repo_template = ROOT / "docs/adr/0000-template.md"
+    skill_template = ROOT / ".agents/skills/adr/references/template.md"
+    assert skill_template.read_text() == repo_template.read_text()
