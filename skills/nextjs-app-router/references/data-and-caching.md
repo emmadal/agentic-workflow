@@ -13,7 +13,7 @@ Verified against Next.js 16.4 docs (getting-started: fetching-data, mutating-dat
 - Never assume semantics: check `package.json` + `next.config` for `cacheComponents` before writing cache code.
 
 ## Revalidation
-- Tag-based: `cacheTag('post-123')` when caching, `revalidateTag('post-123')` or `updateTag` after mutations; `revalidatePath` for whole segments.
+- Tag-based: `cacheTag('post-123')` when caching, `updateTag('post-123')` in Server Actions for read-your-own-writes, `revalidateTag('post-123', 'max')` for stale-while-revalidate (the one-argument form is deprecated in 16); `revalidatePath` for whole segments.
 - Time-based: `cacheLife` profiles or `revalidate` seconds (ISR). On-demand wins over timers for user-triggered writes.
 - Multi-instance deployments coordinate through a shared cache handler (`cacheHandlers` config: Redis/Memcached backends).
 

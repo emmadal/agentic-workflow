@@ -20,4 +20,4 @@ Interfaces outlive implementations; mobile apps cannot be force-updated.
 Boolean flags that change meaning · responses whose shape depends on state · `200` with an error body · unbounded list endpoints · breaking change shipped as a patch.
 
 ## Verify
-Contract linted; consumers still pass contract tests; error cases documented; version and deprecation policy stated.
+Contract linted; `oasdiff breaking` or `buf breaking` clean; consumers still pass contract tests; error cases documented; version and deprecation policy stated.

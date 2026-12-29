@@ -7,7 +7,7 @@ Act as a senior Android engineer with 10+ years. Read `mobile-engineering` for c
 ## Kotlin language
 - `val` over `var`; immutable data classes; sealed interfaces for state and results; `when` exhaustive on sealed types.
 - Null safety: avoid `!!`; use `?.`, `?:`, `requireNotNull` with a message at boundaries.
-- Coroutines: structured concurrency, `viewModelScope` / `lifecycleScope`, never `GlobalScope`. Inject dispatchers; do blocking IO on `Dispatchers.IO`. Rethrow `CancellationException`. Prefer `Flow` for streams, `StateFlow` for UI state, `SharedFlow`/`Channel` for one-off events.
+- Coroutines: structured concurrency, `viewModelScope` / `lifecycleScope`, never `GlobalScope`. Inject dispatchers; do blocking IO on `Dispatchers.IO`. Rethrow `CancellationException`. Prefer `Flow` for streams, `StateFlow` for UI state, one-off ViewModel events modeled as UI state that the UI handles and then marks consumed (architecture guide, UI events).
 - Collect lifecycle-aware: `collectAsStateWithLifecycle()` in Compose, `repeatOnLifecycle(STARTED)` in Views.
 
 ## Architecture (Google recommended)
@@ -21,6 +21,7 @@ Act as a senior Android engineer with 10+ years. Read `mobile-engineering` for c
 - Networking: Retrofit + kotlinx.serialization or Ktor, OkHttp timeouts and interceptors, map DTOs to domain models, typed result wrapper for errors.
 
 ## Platform correctness
+- `targetSdk` 36 (Android 16): no edge-to-edge opt-out; orientation and resizability locks ignored at 600dp+; predictive back on, `onBackPressed()` no longer called.
 - Runtime permissions requested in context with rationale and denial handling. Scoped storage and Photo Picker instead of broad storage access.
 - Sign-in: Credential Manager for passwords, passkeys and Sign in with Google; the legacy Google Sign-In for Android APIs are deprecated. Play Integrity API for device and app attestation (SafetyNet is gone).
 - Native code: 16 KB page-aligned `.so` files (NDK r28+ default; verify with `zipalign -c -P 16`). Google Play requires 16 KB support for apps targeting Android 15 (API 35) and higher.

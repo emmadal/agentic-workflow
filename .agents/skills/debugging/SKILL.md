@@ -13,7 +13,7 @@ description: "Use when something fails, crashes or regresses and you don't know 
 6. **Prove**: the failing test now passes, neighbors pass, the regression test stays.
 7. **Explain**: root cause, why it escaped, how to prevent a repeat.
 
-Incident: mitigate first (rollback, flag off), investigate after. App crash: `mobile-device-testing` for logs.
+Incident: mitigate first (rollback, flag off), investigate after. App crash: `mobile-device-testing`. Flaky: `qa-testing`.
 
 ## Red flags
 | Thought | Reality |

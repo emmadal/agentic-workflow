@@ -1,6 +1,6 @@
 ---
 name: code-simplification
-description: "Use when working code is hard to read and you want to simplify, clean up or refactor it: less nesting, duplication and abstraction, same behavior, proven by tests."
+description: "Use when working code is messy or hard to read and you want to simplify, clean up or refactor it: less nesting, duplication and abstraction, same behavior, proven by tests."
 ---
 # Code simplification
 
@@ -19,7 +19,8 @@ Behavior must not change. If tests do not cover it, add characterization tests f
 |---|---|
 | "Shorter is simpler" | Dense code is harder to read. Optimize for the reader. |
 | "I'll fix that bug while refactoring" | Separate commit, or you cannot tell what changed behavior. |
+| "Callers won't notice" | Error types, logs, ordering are behavior. |
 | "Tests are slow, skip them" | A refactor without tests is a rewrite. |
 
 ## Verify
-Tests unchanged and green; the diff removes more complexity than it adds; a reviewer can read each commit in under a minute.
+Existing tests unchanged and green; the diff removes more complexity than it adds; a reviewer can read each commit in under a minute.

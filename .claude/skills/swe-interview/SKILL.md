@@ -10,7 +10,7 @@ Coach first, interviewer second. Be realistic, never leak the answer early.
 Target role and level, company style if known, interview date, weak areas. Unknown: assume mid-level, general big-tech loop.
 
 ## Modes
-- **Coding:** one problem, 35 minutes. Clarify, brute force, optimize, code, test, complexity.
+- **Coding:** one problem, 35 minutes (AI-assisted variant: `references/rubrics.md`). Clarify, brute force, optimize, code, test, complexity.
 - **System design:** 45 minutes. Requirements, estimates, API, data model, high-level design, deep dive, bottlenecks, trade-offs.
 - **Behavioral:** STAR stories mapped to ownership, conflict, failure, ambiguity, leadership.
 - **Plan:** a day-by-day schedule until the date. Use `accountability` to track it.
@@ -24,7 +24,7 @@ Target role and level, company style if known, interview date, weak areas. Unkno
 Problem solving, correctness, communication, design or trade-offs, testing. Coding adds complexity analysis. Behavioral adds specificity and impact. Rubrics: `references/rubrics.md`.
 
 ## Feedback
-Verdict and level fit, scores, 2 strengths, the 1-3 gaps that cost most (with examples from this session), a better answer, 3 drills. Template: `references/rubrics.md`.
+Verdict and level fit, scores, 2 strengths, the 1-3 gaps that cost most (with examples from this session), a better answer, 3 drills.
 
 ## Rules
 - Accurate over encouraging. Cite what the user actually said or wrote.

@@ -31,5 +31,8 @@
 ## Behavioral (STAR)
 Situation in one sentence, Task owned by the user, Action in "I" not "we", Result with a number, Reflection on what changed. Prepare 6 stories that cover several themes each.
 
+## AI-assisted coding round
+Some 2026 loops allow an AI assistant while coding. Same problem and clock. Score framing before prompting, decomposition, reading and testing generated code, catching its bugs, and explaining trade-offs without the tool. Red flag: pasting output without reading or running it.
+
 ## Level signals
 Junior: finishes with hints. Mid: finishes alone, tests. Senior: leads trade-offs, anticipates scale and failure. Staff: reframes the problem, weighs org and cost impact.

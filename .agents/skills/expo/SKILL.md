@@ -8,13 +8,13 @@ Target the latest stable SDK (`npm view expo version`; `next`, `beta`, `canary` 
 
 ## Rules
 1. Install with `npx expo install <pkg>`. Check with `npx expo-doctor` and `npx expo install --check`.
-2. Config in `app.config.ts` when values depend on environment. `EXPO_PUBLIC_` vars are public. Secrets go in EAS secrets or a server.
+2. Config in `app.config.ts` when values depend on environment. `EXPO_PUBLIC_` vars are public. Secrets: EAS env vars with `secret` visibility, or a server.
 3. Continuous Native Generation: never hand-edit `ios/` or `android/`. Use config plugins, then `npx expo prebuild --clean`.
 4. Expo Router: `app/`, `_layout.tsx`, groups `(tabs)`, dynamic `[id]`, typed routes; native tabs and split view for iPad-style layouts. Configure `scheme`, associated domains and Android intent filters for links.
 5. Expo Go is for prototypes. Real work uses a development build (`expo-dev-client`): `npx expo run:ios|android` or EAS Build profile `development`.
 6. `eas.json` profiles: `development`, `preview` (internal, release mode), `production`. `eas build -p ios|android --profile <p>`, then `eas submit`.
 7. EAS Update ships JS and assets only, to a matching `runtimeVersion` (policy `appVersion` or `fingerprint`). Native change means a new build. Channel per environment, gradual rollout, rollback update ready.
-8. Expo UI (`@expo/ui`: real SwiftUI and Jetpack Compose) is the default for sheets (`BottomSheet`), pickers, sliders, toggles, menus and form sections, not Reanimated, `@gorhom/bottom-sheet` or RN `Picker`/`Switch`; RN built-ins only when it lacks a component. `List` + `List.ForEach` recycles native rows; `FlashList` for custom rows. Wrap in `Host`; layout inside is native (HStack/VStack, Row/Column), not flexbox.
+8. Expo UI (`@expo/ui`: real SwiftUI and Jetpack Compose) is the default for sheets (`BottomSheet`), pickers, sliders, toggles, menus and form sections, not Reanimated, `@gorhom/bottom-sheet` or RN `Picker`/`Switch`; RN built-ins only when it lacks a component. Wrap in `Host`; no flexbox inside (`references/expo-ui.md`).
 9. Prefer Expo SDK modules; declare permissions in config and request in context. Sentry with source maps; production metrics with EAS Observe (`expo-observe`).
 
 ## Test

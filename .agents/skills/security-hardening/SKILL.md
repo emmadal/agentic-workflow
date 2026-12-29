@@ -11,7 +11,7 @@ description: "Use when reviewing code for vulnerabilities or when it handles log
 5. **Data**: TLS everywhere, encrypt sensitive data at rest, minimize collection, no PII in logs.
 6. **Supply chain** (OWASP A03:2025): lockfiles, audit (`pip-audit`, `npm audit`, OSV-Scanner), remove unused, review new ones, prefer provenance. Cooldown: adopt releases after about 7 days (Dependabot `cooldown`, `minimumReleaseAge`); security fixes skip it. SBOM per release.
 7. **Privacy**: collect only what you need. No PII to analytics or LLM vendors without consent and an agreement. Deletion, retention and export are code, not legal's problem. CORS: no wildcard origin with credentials.
-8. **Web**: CSP, SameSite and HttpOnly cookies, CSRF tokens, no untrusted HTML, SSRF allowlists.
+8. **Web**: CSP, SameSite and HttpOnly cookies, CSRF tokens, no untrusted HTML, SSRF allowlists. Uploads: size cap, sniffed type, random name, private bucket.
 9. **Mobile**: Keychain or Keystore, no secrets in the bundle, validate deep links and intents, `exported` set deliberately, release builds not debuggable, certificate pinning only with a rotation plan.
 10. **Errors** fail closed (OWASP A10:2025): generic message to the user, detail in server logs.
 11. **Ask a human first** for new auth flows, sensitive data categories, external integrations, CORS, upload handlers, rate limits, elevated permissions.

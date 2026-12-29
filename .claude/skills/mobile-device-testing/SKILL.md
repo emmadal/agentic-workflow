@@ -29,5 +29,8 @@ Maestro by default (YAML, any framework; `references/maestro-example.yaml`). Det
 ## Cover
 Fresh install and upgrade; permission allow, deny, revoke; airplane mode and bad network; background and kill-restore; rotation; dark mode; large font and screen reader; low storage; deep links and push taps; small screens; RTL; oldest and newest supported OS.
 
+## Pitfalls
+Sleeps not waits · shared state between flows · perf judged on a simulator · newest OS only. Find and fix: `ios-qa`, `android-qa`.
+
 ## Verify
 Save screenshots, logs and result files in `artifacts/`; state what was and was not run. Troubleshooting and detail: `references/guide.md`.

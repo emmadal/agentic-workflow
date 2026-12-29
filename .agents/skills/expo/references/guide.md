@@ -12,7 +12,7 @@ Expo docs serve agent-readable Markdown: append `.md` to any docs.expo.dev URL; 
 
 ## Project
 - Install with `npx expo install <pkg>` so versions match the SDK. Run `npx expo-doctor` and `npx expo install --check` to find mismatches.
-- Config in `app.config.ts` (dynamic, typed) over static `app.json` when values depend on environment. Use `EXPO_PUBLIC_` prefix only for non-secret client values. Secrets live in EAS secrets or the server, never in the bundle.
+- Config in `app.config.ts` (dynamic, typed) over static `app.json` when values depend on environment. Use `EXPO_PUBLIC_` prefix only for non-secret client values. Secrets live in EAS environment variables with `secret` visibility (`eas env:set`; `eas secret:*` and `eas env:create` are deprecated) or on the server, never in the bundle.
 - Prefer Continuous Native Generation: do not hand-edit `ios/` and `android/`; express native changes through config plugins (`app.config` `plugins`), then `npx expo prebuild --clean` to regenerate.
 - Module map: `sdk-modules.md` — first-party packages for most device capabilities.
 

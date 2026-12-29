@@ -85,6 +85,7 @@ internal fun TopicScreen(
 - `currentWindowAdaptiveInfo().windowSizeClass` drives layout; never branch on device type.
 - `NavigationSuiteScaffold` switches bottom bar, rail and drawer; `ListDetailPaneScaffold` and `SupportingPaneScaffold` for two-pane.
 - Edge-to-edge is enforced when targeting SDK 35: call `enableEdgeToEdge()`, use `Scaffold` content padding or `WindowInsets.safeDrawing`, and `imePadding()` for forms. Test with gesture and 3-button navigation.
+- `targetSdk` 36 (Android 16): `windowOptOutEdgeToEdgeEnforcement` is ignored; on displays with smallest width 600dp or more, `screenOrientation`, `resizeableActivity` and aspect-ratio limits are ignored, so every screen must lay out at any size and orientation; predictive back animations are on and `onBackPressed()`/`KEYCODE_BACK` are no longer delivered (use `BackHandler` or `OnBackPressedCallback`).
 - Foldables: hinge-aware layouts via `WindowInfoTracker` when relevant.
 
 ## Theming
@@ -101,7 +102,7 @@ internal fun TopicScreen(
 - Compose tests: `composeTestRule.setContent { TopicScreen(uiState = TopicUiState.Success(fake), onFollow = {}, onBack = {}) }`, then `onNodeWithText("Follow").performClick()` and assert callbacks or state.
 - `useUnmergedTree = true` when asserting children of merged nodes; `waitUntil { }` for async; `mainClock.advanceTimeBy()` for animations.
 - Run Compose tests on the JVM with Robolectric (`@RunWith(AndroidJUnit4::class)` + `@Config`) for speed; keep a smaller instrumented suite.
-- Screenshot testing: Compose Preview Screenshot Testing plugin (`updateDebugScreenshotTest`, `validateDebugScreenshotTest`) or Roborazzi (`recordRoborazziDebug`, `verifyRoborazziDebug`). Cover light, dark, font scale and screen sizes.
+- Screenshot testing: Compose Preview Screenshot Testing plugin (`updateDebugScreenshotTest`, `validateDebugScreenshotTest`) or Roborazzi (`recordRoborazziDebug`, `verifyRoborazziDebug`). Cover light, dark, font scale and screen sizes from multipreviews (`@PreviewLightDark`, `@PreviewFontScale`, `@PreviewScreenSizes`).
 - Accessibility checks: enable the Accessibility Test Framework in Compose UI tests where available (`enableAccessibilityChecks()`), plus Accessibility Scanner on device.
 
 ## Lint
