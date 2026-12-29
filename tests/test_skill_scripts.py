@@ -389,7 +389,7 @@ def test_qa_run_init_issue_and_tree_state(tmp_path):
             "-q",
             "--allow-empty",
             "-m",
-            "init",
+            "chore: init",  # conventional, so a global commit-msg hook (commitlint) accepts it
         ],
         cwd=tmp_path,
         check=True,
